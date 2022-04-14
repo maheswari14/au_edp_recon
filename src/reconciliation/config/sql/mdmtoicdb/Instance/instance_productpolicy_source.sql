@@ -1,6 +1,3 @@
-select 
- count(*) as source_count
-,0 as exception_count
-,'NA' as comments
-from  icdb_mdm.instance_product_policy 
-where mdm_active = true
+select  count(*) as source_count,0 as exception_count,'NA' as comments
+from mdm.c_product_policy_i
+where eng_active = 1  

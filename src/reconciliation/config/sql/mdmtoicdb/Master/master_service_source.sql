@@ -1,6 +1,3 @@
-select 
- count(*) as source_count
-,0 as exception_count
-,'NA' as comments
-from  icdb_mdm.master_service 
-where mdm_active = true
+select count(*) as source_count,0 as exception_count,'NA' as comments
+from mdm.c_service_au_masters
+where eng_active = 1

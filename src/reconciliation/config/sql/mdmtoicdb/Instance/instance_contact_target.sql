@@ -1,4 +1,2 @@
-
-select count(*) as target_count
-from mdm.c_contact_i
-where eng_active = 1 
+select count(*) as target_count from  icdb_mdm.instance_contact i 
+where mdm_active = true

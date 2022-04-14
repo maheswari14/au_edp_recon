@@ -1,3 +1,3 @@
 select count(*) as target_count
-from mdm.c_participant_au_masters
-where eng_active = 1  
+from  icdb_mdm.master_participant 
+where mdm_active = true

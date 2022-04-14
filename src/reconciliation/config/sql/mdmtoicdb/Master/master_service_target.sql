@@ -1,3 +1,3 @@
 select count(*) as target_count
-from mdm.c_service_au_masters
-where eng_active = 1
+from  icdb_mdm.master_service 
+where mdm_active = true

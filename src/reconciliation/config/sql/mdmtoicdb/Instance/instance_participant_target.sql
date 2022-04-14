@@ -1,5 +1,5 @@
 select count(*) as target_count
-from mdm.c_participant_i
-where eng_active = 1  
+from  icdb_mdm.instance_participant 
+where mdm_active = true
 
 

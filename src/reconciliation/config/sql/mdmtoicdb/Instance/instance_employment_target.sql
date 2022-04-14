@@ -1,4 +1,4 @@
 select count(*) as target_count
-from mdm.c_employment_i
-where eng_active = 1  
+from  icdb_mdm.instance_employment 
+where mdm_active = true 
 

@@ -1,3 +1,3 @@
 select count(*) as target_count
-from mdm.c_role_product_policy_i
-where eng_active = 1  
+from  icdb_mdm.instance_role_product_policy 
+where mdm_active = true
