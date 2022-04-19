@@ -26,7 +26,7 @@ env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 dag_name = 'reconciliation_src_to_raw'
 # audit_db_secret = '/npe/postgres/npe-edp-cluster/controldb_{env}/controldb_{env}_writer'.format(env=env)
 
-glue_target_database = [f'raw_zone_{env}_reconciliation']
+glue_target_database = [f'reconciliation_{env}']
 gluerole = '{env}-mwaa-edp-execution-role'.format(env=env)
 execution_timeout = timedelta(minutes=180)  # 3 hours
 
@@ -38,8 +38,6 @@ glue_job_arguments = '--appname {appname} --configfile s3://aug-edp-datapipeline
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
 
-# Attacama specific arguments
-workflow_id = "MDM:delta_pipeline_01_ec.ewf"
 
 # Sensor specific task
 
@@ -125,3 +123,4 @@ with DAG(
 
 # Recon source data guardian workflow
 start_workflow >> glue_participant >> crawler_task >> end_workflow
+
