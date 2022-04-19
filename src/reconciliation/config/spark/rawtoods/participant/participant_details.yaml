@@ -1,11 +1,25 @@
-[whics]
+[whicstw202]
+source_format: jdbc
 source_entity: raw-zone:landing:whics:tw202
 target_entity: raw-zone:raw:whics:tw202
 source_dbconnection: ctrldb-{{arguments.env}}
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/participant/participant_whics_tw202_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/participant/participant_whics_tw202_source.sql
+[whicstw202]
+source_format: jdbc
+source_entity: raw-zone:landing:whics:tw202
+target_entity: raw-zone:raw:whics:tw202
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/participant/participant_whics_tw202_source.sql
 [peoplepoint]
+#source_format: jdbc
 source_entity: raw-zone:landing:peoplepoint:custtable
 target_entity: raw-zone:raw:peoplepoint:custtable
+#source_dbconnection: ctrldb-{{arguments.env}}
+source_format: gluedb
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/participant/participant_peoplepoint_custtable_source.sql
+[xxx]
+source_format: jdbc
+source_entity: raw-zone:landing:whics:tw202
+target_entity: raw-zone:raw:whics:tw202
 source_dbconnection: ctrldb-{{arguments.env}}
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/participant/participant_peoplepoint_custtable_source.sql
-
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/participant/participant_whics_tw202_source.sql
