@@ -1,6 +1,0 @@
-With a as (select source_system_id,master_id,mdm_active,source_system,source_system_table,participant_type,participant_title,participant_first_name,participant_middle_name,participant_last_name,
-participant_marital_status,participant_date_of_birth,participant_deceased_date,participant_deceased_flag,participant_deceased_proof,participant_death_certificate_number,participant_employee_flag,
-participant_corporate_name,participant_abn,participant_acn,participant_source_valid_flag,participant_funeral_director_flag,participant_corporate_number
-from icdb_mdm.instance_participant)
-select count(*) as source_count,0 as exception_count,'NA' as comments
-from  a
