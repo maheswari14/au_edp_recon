@@ -1,0 +1,119 @@
+[onevue]
+source_format: jdbc
+source_entity: ods:onevue:tblcustomer
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_onevue_tblcustomer_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_onevue_participant_instance_target.sql
+
+[peoplepoint]
+source_format: jdbc
+source_entity: ods:peoplepoint:custtable
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_peoplepoint_custtable_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_peoplepoint_participant_instance_target.sql
+
+[principal_agent]
+source_format: jdbc
+source_entity: ods:principal_agent:agnt
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_principal_agent_agnt_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_principal_agent_participant_instance_target.sql
+
+[principal]
+source_format: jdbc
+source_entity: ods:principal:pepl
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_principal_pepl_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_principal_participant_instance_target.sql
+
+[procura]
+source_format: jdbc
+source_entity: ods:procura:clients
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_procura_clients_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_procura_participant_instance_target.sql
+
+[ros]
+source_format: jdbc
+source_entity: ods:ros:person
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_ros_person_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_ros_participant_instance_target.sql
+
+[sam]
+source_format: jdbc
+source_entity: ods:sam:persons
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_sam_persons_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_sam_participant_instance_target.sql
+
+[successfactors]
+source_format: jdbc
+source_entity: ods:successfactors:employee
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_successfactors_employee_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_successfactors_participant_instance_target.sql
+
+[ultracs]
+source_format: jdbc
+source_entity: ods:ultracs:client
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_ultracs_client_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_ultracs_participant_instance_target.sql
+
+[whics]
+source_format: jdbc
+source_entity: ods:whics:tw202
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_whics_tw202_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_whics_participant_instance_target.sql
+
+[xplan-adviser_data]
+source_format: jdbc
+source_entity: ods:xplan:adviser_data
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_xplan_adviser_data_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_xplan_participant_instance_adviser_data_target.sql
+
+[xplan-client_data]
+source_format: jdbc
+source_entity: ods:xplan:client_data
+source_dbconnection: ctrldb-{{arguments.env}}
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_xplan_client_data_source.sql
+target_format: jdbc
+target_entity: mdm:instance:c_participant_i
+target_dbconnection: ctrldb-{{arguments.env}}
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/participant_xplan_participant_instance_client_data_target.sql
