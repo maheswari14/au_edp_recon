@@ -1,0 +1,11 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  entity: participant
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  layer: 'mdm_to_icdb'
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/mdmtoicdb/instance_history/participant/participant_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
