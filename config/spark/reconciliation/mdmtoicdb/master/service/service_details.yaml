@@ -1,9 +1,9 @@
 [servicemaster]
 source_format: jdbc
-source_entity: mdm:icdb_mdm:master:service
+source_entity: mdm:c_service_au_masters
 source_dbconnection: ctrldb-{{arguments.env}}
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/service/service_master_source.sql
 target_format: jdbc
-target_entity: mdm:icdb_mdm:master:service
+target_entity: icdb:master:service
 target_dbconnection: ctrldb-{{arguments.env}}
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/service/service_master_target.sql

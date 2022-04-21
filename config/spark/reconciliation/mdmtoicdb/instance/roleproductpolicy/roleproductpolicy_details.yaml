@@ -1,9 +1,9 @@
 [roleproductpolicyinstance]
 source_format: jdbc
-source_entity: mdm:icdb_mdm:instance:roleproductpolicy
+source_entity: mdm:c_role_product_policy_i
 source_dbconnection: ctrldb-{{arguments.env}}
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/roleproductpolicy/roleproductpolicy_instance_source.sql
 target_format: jdbc
-target_entity: mdm:icdb_mdm:instance:roleproductpolicy
+target_entity: icdb:instance:role_product_policy
 target_dbconnection: ctrldb-{{arguments.env}}
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/roleproductpolicy/roleproductpolicy_instance_target.sql

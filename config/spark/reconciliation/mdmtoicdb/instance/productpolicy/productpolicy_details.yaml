@@ -1,9 +1,9 @@
 [productpolicyinstance]
 source_format: jdbc
-source_entity: mdm:icdb_mdm:instance:productpolicy
+source_entity: mdm:c_product_policy_i
 source_dbconnection: ctrldb-{{arguments.env}}
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/productpolicy/productpolicy_instance_source.sql
 target_format: jdbc
-target_entity: mdm:icdb_mdm:instance:productpolicy
+target_entity: icdb:instance:product_policy
 target_dbconnection: ctrldb-{{arguments.env}}
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/productpolicy/productpolicy_instance_target.sql
