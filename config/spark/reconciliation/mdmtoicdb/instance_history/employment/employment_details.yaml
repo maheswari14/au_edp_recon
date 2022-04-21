@@ -1,9 +1,9 @@
 [employmentinstancehistory]
 source_format: jdbc
-source_entity: mdm:icdb_mdm:instancehistory:employment
+source_entity: icdb:instance:employment
 source_dbconnection: ctrldb-{{arguments.env}}
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/employment/employment_instancehistory_source.sql
 target_format: jdbc
-target_entity: mdm:icdb_mdm:instancehistory:employment
+target_entity: icdb:instance:employment_history
 target_dbconnection: ctrldb-{{arguments.env}}
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/employment/employment_instancehistory_target.sql
