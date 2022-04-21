@@ -8,4 +8,4 @@ Suburb  is not null or
 State  is not null or 
 Postcode  is not null or 
 (CountryCode is not null and length(regexp_replace(Countrycode,' ','','g'))> 0))
-and op <> 'D';
+and op <> 'D'

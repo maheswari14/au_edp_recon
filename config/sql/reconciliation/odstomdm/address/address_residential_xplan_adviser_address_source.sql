@@ -5,4 +5,4 @@ on a.entity_id = b.entity_id
 where type in ('Partner Residential','Residential')
 and current_adv_type = 'AUFA'
 and b.op <> 'D' and a.op <> 'D'
-and (street is not null or suburb is not null or state is not null or postcode is not null or country is not null);
+and (street is not null or suburb is not null or state is not null or postcode is not null or country is not null)

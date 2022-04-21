@@ -5,4 +5,4 @@ where ((post_add1 is not null and length(regexp_replace(post_add1,' ','','g'))> 
 (post_sub is not null and  length(regexp_replace(post_sub,' ','','g'))> 0) or
 (post_state is not null and  length(regexp_replace(post_state,' ','','g'))> 0) or
 (post_pcode is not null and  length(regexp_replace(post_pcode,' ','','g'))>0 ))
-and op <> 'D';
+and op <> 'D'

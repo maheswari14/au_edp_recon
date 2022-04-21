@@ -3,4 +3,4 @@ from  mdm.c_address_i
 where eng_system like '%Xplan%'
 and src_address_type IN ('M')
 and source_table='client_address'
-and eng_active = 1;
+and eng_active = 1

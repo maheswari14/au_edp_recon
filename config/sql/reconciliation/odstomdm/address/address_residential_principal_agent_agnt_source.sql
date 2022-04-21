@@ -6,4 +6,4 @@ addr3  is not null or
 State  is not null or 
 pcode  is not null )
 and fd_flag = 'Y'
-and op <> 'D';
+and op <> 'D'

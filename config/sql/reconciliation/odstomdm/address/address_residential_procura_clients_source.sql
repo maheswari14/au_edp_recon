@@ -6,4 +6,4 @@ curr_city is not NULL or
 curr_prov is not NULL or 
 curr_cntry is not NULL or 
 curr_post is not NULL ) 
-and op <> 'D' and attendance = 'F';
+and op <> 'D' and attendance = 'F'

@@ -7,4 +7,4 @@ amladdrblock1Suburb  is not null or
 amladdrblock1State  is not null or 
 amladdrblock1Postcode  is not null or 
 amladdrblock1CountryCode is not null)
-and op <> 'D';
+and op <> 'D'

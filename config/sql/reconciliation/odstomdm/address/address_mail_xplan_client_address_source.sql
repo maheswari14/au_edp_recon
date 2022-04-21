@@ -11,4 +11,4 @@ and type in ('Partner Postal','Postal')
 and a.op <> 'D' and b.op <> 'D' and c.op <> 'D' and d.op <> 'D'
 and (street is not null or suburb is not null or state is not null or postcode is not null or country is not null)
 and a.entity_id not in (select distinct entity_id from XPLAN.client_address where preferred = 'Yes' and op <> 'D' and
-(street is null and suburb is null and state is null and postcode is null and country is null));
+(street is null and suburb is null and state is null and postcode is null and country is null))

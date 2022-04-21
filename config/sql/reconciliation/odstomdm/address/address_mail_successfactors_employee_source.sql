@@ -6,4 +6,4 @@ or postal_address_Line_2 is not NULL
 or postal_suburb is not NULL
 or postal_state is not NULL
 or postal_postcode is not null)
-and op <> 'D';
+and op <> 'D'

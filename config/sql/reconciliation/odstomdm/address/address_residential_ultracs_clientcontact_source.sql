@@ -6,4 +6,4 @@ where (b.ResAddr1 is not null or
 b.ResAddr2 is not null or 
 b.ResSuburb is not null or 
 b.ResPostcode is not null)
-and b.op <>'D';
+and b.op <>'D'

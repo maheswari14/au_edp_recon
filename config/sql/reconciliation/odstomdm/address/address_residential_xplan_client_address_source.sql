@@ -9,4 +9,4 @@ on d.entity_id = c.client_adviser_entity_id
 where current_adv_type = 'AUFA'
 and type in ('Partner Residential','Residential')
 and a.op <> 'D' and b.op <> 'D' and c.op <> 'D' and d.op <> 'D'
-and (street is not null or suburb is not null or state is not null or postcode is not null or country is not null);
+and (street is not null or suburb is not null or state is not null or postcode is not null or country is not null)

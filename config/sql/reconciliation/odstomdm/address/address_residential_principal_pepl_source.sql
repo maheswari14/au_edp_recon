@@ -5,4 +5,4 @@ addr2  is not null or
 addr3  is not null or 
 State  is not null or 
 (pcode  is not null and pcode <> 0)) 
-and op <> 'D';
+and op <> 'D'

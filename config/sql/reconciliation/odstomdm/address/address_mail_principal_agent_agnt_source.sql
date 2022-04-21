@@ -6,4 +6,4 @@ paddr3 is not null or
 pState is not null or
 (ppcode is not null and ppcode <> 0))
 and fd_flag = 'Y'
-and op <> 'D';
+and op <> 'D'

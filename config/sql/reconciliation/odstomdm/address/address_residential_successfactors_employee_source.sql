@@ -6,4 +6,4 @@ or address_Line_2 is not NULL
 or suburb is not NULL
 or state is not NULL
 or postcode is not null)
-and op <> 'D';
+and op <> 'D'
