@@ -1,2 +1,2 @@
 select count(*) as source_count, 0 as exception_count, 'NA' as comments
-from whics.tw202;
+from whics.tw202

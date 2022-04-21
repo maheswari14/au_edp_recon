@@ -5,4 +5,4 @@ on c.entity_id = a.client_entity_id
 join xplan.adviser_data d
 on d.entity_id = a.client_adviser_entity_id
 where current_adv_type = 'AUFA'
-and c.op <> 'D';
+and c.op <> 'D'

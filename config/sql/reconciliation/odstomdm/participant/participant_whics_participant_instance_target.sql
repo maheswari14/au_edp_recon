@@ -6,4 +6,4 @@ from referencedata.all_customer_blacklist)
 EXCEPT 
 select blacklist_customer from a)
 
-select count(*) as target_count from b;
+select count(*) as target_count from b
