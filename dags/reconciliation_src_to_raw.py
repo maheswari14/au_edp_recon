@@ -33,7 +33,7 @@ execution_timeout = timedelta(minutes=180)  # 3 hours
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
-glue_job_arguments = '--appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
+glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
 
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
@@ -79,7 +79,7 @@ with DAG(
         description='{env} - Pipeline for the Reconciliation data for source to raw layer'.format(env=env.upper()),
         # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
         schedule_interval=None,
-        tags=['Guardian', 'EC', 'Source-to-MDM']
+        tags=['Guardian', 'Reconciliation']
 ) as dag:
     # Start workflow task
     start_workflow = StartWorkflowOperator(
