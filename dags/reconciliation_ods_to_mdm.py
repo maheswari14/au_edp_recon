@@ -48,10 +48,7 @@ sensor_timeout = 3 * 60 * 60  # trying for 3 hours
 
 # Crawler task specific
 
-s3_source_paths = [
-    's3://raw-zone-{env}/reconciliation/{layer}/{entity}/'.format(env=env, layer='sourcetoraw',
-                                                                  entity='participant')
-]
+s3_source_paths = ['s3://raw-zone-{env}/reconciliation'.format(env=env)]
 
 default_args = {
     'owner': 'airflow',
