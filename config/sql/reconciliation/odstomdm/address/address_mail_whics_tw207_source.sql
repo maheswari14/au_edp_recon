@@ -5,4 +5,4 @@ from whics.tw207)
 select count(*)  as source_count, 0 as exception_count, 'NA' as comments 
 from latest_addr a
 join whics.tw202 b  on b.addr_cust = a.customer
-where addr_type = 'P'  and b.op <> 'D'
+where addr_type = 'P'  and a.op <> 'D'
