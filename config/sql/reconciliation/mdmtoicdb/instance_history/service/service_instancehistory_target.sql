@@ -3,7 +3,7 @@ With a as
 new_s_number, new_s_start_date, new_s_end_date, new_s_status, new_s_description, new_incoming_settlement_date, 
 new_member_service_category_code, new_member_service_category_desc
 ,rank() over (partition by source_system_id,source_system order by change_date desc) as rnk
-from icdb_mdm.instance_service_history)
+from mdm.instance_service_history)
 
 select  count(*) as target_count 
 from  a

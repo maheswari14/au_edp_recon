@@ -7,6 +7,6 @@ participant_employee_flag,
 participant_corporate_name,participant_abn,participant_acn,participant_organisation_unit
 --,active_role_flag,contactable_flag -- Yet to be developed correctly
 ,participant_funeral_director_flag
-from icdb_mdm.master_participant)
+from mdm.master_participant)
 select count(*) as source_count,0 as exception_count,'NA' as comments
 from  a
