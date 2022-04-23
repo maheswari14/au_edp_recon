@@ -5,7 +5,7 @@ new_participant_deceased_proof,new_participant_death_certificate_number,new_part
 new_participant_organisation_unit,
 --new_active_role_flag,new_contactable_flag,
 new_participant_funeral_director_flag,rank() over (partition by master_id order by change_date desc) as rnk
-from icdb_mdm.master_participant_history)
+from mdm.master_participant_history)
 
 select  count(*) as target_count
 from  a

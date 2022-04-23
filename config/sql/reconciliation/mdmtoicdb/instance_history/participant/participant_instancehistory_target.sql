@@ -4,7 +4,7 @@ new_participant_last_name,new_participant_marital_status,new_participant_date_of
 new_participant_death_certificate_number,new_participant_employee_flag,new_participant_corporate_name,new_participant_abn,new_participant_acn,new_participant_source_valid_flag,
 new_participant_funeral_director_flag,new_participant_corporate_number
 ,rank() over (partition by source_system_id,source_system order by change_date desc) as rnk
-from icdb_mdm.instance_participant_history)
+from mdm.instance_participant_history)
 
 select  count(*) as target_count 
 from  a
