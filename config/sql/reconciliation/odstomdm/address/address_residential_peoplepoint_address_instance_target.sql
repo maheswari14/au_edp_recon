@@ -3,3 +3,4 @@ select count(*) as target_count
  where eng_system = 'PeoplePoint'
  and  src_address_type = 'R'
  and eng_active = 1
+ and participant_id not in ('CUS0000207','CUS0000814')
