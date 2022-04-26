@@ -1,4 +1,4 @@
-[role_product_policymasterhistory]
+[roleproductpolicymasterhistory]
 source_format: jdbc
 source_entity: icdb:master:role_product_policy
 source_dbconnection: ataccama-{{arguments.env}}

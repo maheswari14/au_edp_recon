@@ -1,4 +1,4 @@
-[role_servicemasterhistory]
+[roleservicemasterhistory]
 source_format: jdbc
 source_entity: icdb:master:role_service
 source_dbconnection: ataccama-{{arguments.env}}

@@ -1,4 +1,4 @@
-[product_policyinstance]
+[productpolicyinstance]
 source_format: jdbc
 source_entity: mdm:c_product_policy_i
 source_dbconnection: ataccama-{{arguments.env}}

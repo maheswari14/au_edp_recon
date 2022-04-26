@@ -1,4 +1,4 @@
-[role_serviceinstance]
+[roleserviceinstance]
 source_format: jdbc
 source_entity: mdm:c_role_service_i
 source_dbconnection: ataccama-{{arguments.env}}

@@ -1,4 +1,4 @@
-[role_servicemaster]
+[roleservicemaster]
 source_format: jdbc
 source_entity: mdm:c_role_service_au_masters
 source_dbconnection: ataccama-{{arguments.env}}
