@@ -7,4 +7,4 @@ from mdm.instance_service_history)
 
 select  count(*) as target_count 
 from  a
-where rnk = 1
+where rnk = 1s
