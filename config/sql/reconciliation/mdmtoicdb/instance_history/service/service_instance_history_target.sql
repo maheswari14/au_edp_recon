@@ -4,7 +4,6 @@ new_s_number, new_s_start_date, new_s_end_date, new_s_status, new_s_description,
 new_member_service_category_code, new_member_service_category_desc
 ,rank() over (partition by source_system_id,source_system order by change_date desc) as rnk
 from mdm.instance_service_history)
-
 select  count(*) as target_count 
 from  a
-where rnk = 1s
+where rnk = 1

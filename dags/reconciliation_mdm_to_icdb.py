@@ -37,7 +37,7 @@ glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-
 
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
-run_history = False
+run_history = True
 
 # Crawler task specific
 
