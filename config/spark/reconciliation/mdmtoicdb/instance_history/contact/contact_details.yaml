@@ -1,6 +1,6 @@
 [contactinstancehistory]
 source_format: jdbc
-source_entity: icdb:instance:contact
+source_entity: mdm:contact:c_contact_i
 source_dbconnection: ataccama-{{arguments.env}}
 source_db: ataccama-db
 override_source_db: mdm_db

@@ -1,6 +1,6 @@
 [addressinstancehistory]
 source_format: jdbc
-source_entity: icdb:instance:address
+source_entity: mdm:address:c_address_i
 source_dbconnection: ataccama-{{arguments.env}}
 source_db: ataccama-db
 override_source_db: mdm_db
