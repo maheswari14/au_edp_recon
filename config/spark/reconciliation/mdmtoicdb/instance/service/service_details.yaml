@@ -1,6 +1,6 @@
 [serviceinstance]
 source_format: jdbc
-source_entity: mdm:c_service_i
+source_entity: mdm:service:c_service_i
 source_dbconnection: ataccama-{{arguments.env}}
 source_db: ataccama-db
 override_source_db: mdm_db

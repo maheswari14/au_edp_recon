@@ -1,5 +1,2 @@
-With a as (select master_id,master_participant_id, master_service_id, mdm_active,
-start_date,end_date,role_type,role_source
-from mdm.master_role_service)
 select count(*) as source_count,0 as exception_count,'NA' as comments
-from  a
+from mdm.c_role_service_au_masters
