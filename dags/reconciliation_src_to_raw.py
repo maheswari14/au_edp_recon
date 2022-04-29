@@ -38,6 +38,8 @@ glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
 
+worker_type='Standard'
+number_of_workers=2
 
 # Sensor specific task
 
@@ -103,7 +105,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_participant', layer='sourcetoraw',
                                                      entity='participant'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
 
     # Crawler task - run glue crawler

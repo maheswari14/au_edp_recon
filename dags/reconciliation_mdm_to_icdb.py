@@ -37,6 +37,11 @@ glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-
 
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
+
+#worker_type='G.1X'
+worker_type='Standard'
+number_of_workers=4
+
 run_history = True
 
 # Crawler task specific
@@ -93,7 +98,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_participant', layer='mdmtoicdb',
                                                      entity='participant', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_contact = AwsGlueJobOperator(
         task_id='glue_instance_contact',
@@ -109,7 +116,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_contact', layer='mdmtoicdb',
                                                      entity='contact', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_address = AwsGlueJobOperator(
         task_id='glue_instance_address',
@@ -125,7 +134,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_address', layer='mdmtoicdb',
                                                      entity='address', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_product_policy = AwsGlueJobOperator(
         task_id='glue_instance_product_policy',
@@ -141,7 +152,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_product_policy', layer='mdmtoicdb',
                                                      entity='product_policy', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_role_product_policy = AwsGlueJobOperator(
         task_id='glue_instance_role_product_policy',
@@ -157,7 +170,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_role_product_policy', layer='mdmtoicdb',
                                                      entity='role_product_policy', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_service = AwsGlueJobOperator(
         task_id='glue_instance_service',
@@ -173,7 +188,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_service', layer='mdmtoicdb',
                                                      entity='service', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_role_service = AwsGlueJobOperator(
         task_id='glue_instance_role_service',
@@ -189,7 +206,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_role_service', layer='mdmtoicdb',
                                                      entity='role_service', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_instance_employment = AwsGlueJobOperator(
         task_id='glue_instance_employment',
@@ -205,7 +224,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_employment', layer='mdmtoicdb',
                                                      entity='employment', sublayer='instance'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_participant = AwsGlueJobOperator(
         task_id='glue_master_participant',
@@ -221,7 +242,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_participant', layer='mdmtoicdb',
                                                      entity='participant', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_contact = AwsGlueJobOperator(
         task_id='glue_master_contact',
@@ -237,7 +260,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_contact', layer='mdmtoicdb',
                                                      entity='contact', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_address = AwsGlueJobOperator(
         task_id='glue_master_address',
@@ -253,7 +278,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_address', layer='mdmtoicdb',
                                                      entity='address', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_product_policy = AwsGlueJobOperator(
         task_id='glue_master_product_policy',
@@ -269,7 +296,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_product_policy', layer='mdmtoicdb',
                                                      entity='product_policy', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_role_product_policy = AwsGlueJobOperator(
         task_id='glue_master_role_product_policy',
@@ -285,7 +314,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_role_product_policy', layer='mdmtoicdb',
                                                      entity='role_product_policy', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_service = AwsGlueJobOperator(
         task_id='glue_master_service',
@@ -301,7 +332,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_service', layer='mdmtoicdb',
                                                      entity='service', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_role_service = AwsGlueJobOperator(
         task_id='glue_master_role_service',
@@ -317,7 +350,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_role_service', layer='mdmtoicdb',
                                                      entity='role_service', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     glue_master_employment = AwsGlueJobOperator(
         task_id='glue_master_employment',
@@ -333,7 +368,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_employment', layer='mdmtoicdb',
                                                      entity='employment', sublayer='master'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
     # history
     if run_history:
@@ -352,7 +389,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_participant',
                                                          layer='mdmtoicdb',
                                                          entity='participant', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_contact = AwsGlueJobOperator(
             task_id='glue_instance_history_contact',
@@ -368,7 +407,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_contact', layer='mdmtoicdb',
                                                          entity='contact', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_address = AwsGlueJobOperator(
             task_id='glue_instance_history_address',
@@ -384,7 +425,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_address', layer='mdmtoicdb',
                                                          entity='address', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_product_policy = AwsGlueJobOperator(
             task_id='glue_instance_history_product_policy',
@@ -401,7 +444,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_history_product_policy',
                                                          layer='mdmtoicdb',
                                                          entity='product_policy', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_role_product_policy = AwsGlueJobOperator(
             task_id='glue_instance_history_role_product_policy',
@@ -418,7 +463,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_history_role_product_policy',
                                                          layer='mdmtoicdb',
                                                          entity='role_product_policy', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_service = AwsGlueJobOperator(
             task_id='glue_instance_history_service',
@@ -434,7 +481,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_service', layer='mdmtoicdb',
                                                          entity='service', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_role_service = AwsGlueJobOperator(
             task_id='glue_instance_history_role_service',
@@ -451,7 +500,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_role_service',
                                                          layer='mdmtoicdb',
                                                          entity='role_service', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_instance_history_employment = AwsGlueJobOperator(
             task_id='glue_instance_history_employment',
@@ -468,7 +519,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_instance_employment',
                                                          layer='mdmtoicdb',
                                                          entity='employment', sublayer='instance_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_participant = AwsGlueJobOperator(
             task_id='glue_master_history_participant',
@@ -484,7 +537,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_participant', layer='mdmtoicdb',
                                                          entity='participant', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_contact = AwsGlueJobOperator(
             task_id='glue_master_history_contact',
@@ -500,7 +555,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_contact', layer='mdmtoicdb',
                                                          entity='contact', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_address = AwsGlueJobOperator(
             task_id='glue_master_history_address',
@@ -516,7 +573,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_address', layer='mdmtoicdb',
                                                          entity='address', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_product_policy = AwsGlueJobOperator(
             task_id='glue_master_history_product_policy',
@@ -533,7 +592,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_product_policy',
                                                          layer='mdmtoicdb',
                                                          entity='product_policy', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_role_product_policy = AwsGlueJobOperator(
             task_id='glue_master_history_role_product_policy',
@@ -550,7 +611,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_role_product_policy',
                                                          layer='mdmtoicdb',
                                                          entity='role_product_policy', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_service = AwsGlueJobOperator(
             task_id='glue_master_history_service',
@@ -566,7 +629,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_service', layer='mdmtoicdb',
                                                          entity='service', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_role_service = AwsGlueJobOperator(
             task_id='glue_master_history_role_service',
@@ -583,7 +648,9 @@ with DAG(
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_role_service',
                                                          layer='mdmtoicdb',
                                                          entity='role_service', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
         glue_master_history_employment = AwsGlueJobOperator(
             task_id='glue_master_history_employment',
@@ -599,7 +666,9 @@ with DAG(
             env=env,
             glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_master_employment', layer='mdmtoicdb',
                                                          entity='employment', sublayer='master_history'
-                                                         )
+                                                         ),
+            worker_type=worker_type,
+            number_of_workers=number_of_workers
         )
 
     # Crawler task - run glue crawler
