@@ -1,5 +1,5 @@
 [onevue]
-source_entity: ods:onevue:tblcustomeraccount
+source_entity: ods:onevue:tblaccount
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/onevue/product_policy_onevue_tblaccount_source.sql
 target_entity: mdm:instance:c_product_policy_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/onevue/product_policy_onevue_instance_target.sql
