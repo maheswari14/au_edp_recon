@@ -71,7 +71,7 @@ default_args = {
 with DAG(
         dag_id=dag_name,
         default_args=default_args,
-        description='{env} - Pipeline for the Reconciliation data for source to raw layer'.format(env=env.upper()),
+        description='{env} - Pipeline for the Reconciliation data for mdm to icdb layer'.format(env=env.upper()),
         # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
         schedule_interval=None,
         tags=['Guardian', 'Reconciliation']

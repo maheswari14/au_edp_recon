@@ -42,13 +42,6 @@ glue_pool_name = "glue_vpc_pool_subnetA"
 worker_type='Standard'
 number_of_workers=4
 
-# Sensor specific task
-
-sensor_s3_bucket = 'raw-zone-{env}'.format(env=env)
-sensor_s3_key = 'landing/ec/_SUCCESS'
-sensor_poke_interval = 10 * 60  # every 10minutes
-sensor_timeout = 3 * 60 * 60  # trying for 3 hours
-
 # Crawler task specific
 
 s3_source_paths = ['s3://raw-zone-{env}/reconciliation'.format(env=env)]
@@ -76,7 +69,7 @@ default_args = {
 with DAG(
         dag_id=dag_name,
         default_args=default_args,
-        description='{env} - Pipeline for the Reconciliation data for source to raw layer'.format(env=env.upper()),
+        description='{env} - Pipeline for the Reconciliation data for ods to mdm layer'.format(env=env.upper()),
         # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
         schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
