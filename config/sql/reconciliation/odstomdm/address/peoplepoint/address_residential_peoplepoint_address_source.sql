@@ -18,7 +18,7 @@ on t3.recid = t2.partyaddressrelationshiprecid
  and t4.op <> 'D'
 )
 
-select count(*) as source_count, 0 as exception_count, 'NA' as comments 
+select count(*) as source_count, 0 as exception_count, 'There are some known issues' as comments 
 from a 
 where rn=1
 and address is not null
