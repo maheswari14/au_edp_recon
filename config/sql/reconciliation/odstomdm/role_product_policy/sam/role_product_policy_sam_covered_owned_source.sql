@@ -7,7 +7,8 @@ where owned.id is not null and owned.owned is not null and policy.valid_flag!='B
 
 ,dependant as (
 select cast(persons.id as text), policy.policy_no,   covered.op, 
-case when onr.id is null then 'Dependant' when onr.id is not null then 'Remove' end as role
+case when onr.id is null then 'Dependant' 
+     when onr.id is not null then 'Remove' end as role
 from sam.persons persons 
 left join sam.covered covered on  persons.id=covered.id 
 right join sam.policy policy on policy.policy_no=covered.covd  
