@@ -3,36 +3,24 @@
 param([Parameter(Mandatory=$False)][string] $build = "")
 $script_location = $PSScriptRoot
 $spark_build_dir = "dist"
-$wheel_dir = "dist\wheel"
+$spark_config_dir = "dist\config\spark"
+$sql_config_dir = "dist\config\sql"
+$mwaairflow_dir = "dist\airflow\mwaadags"
 $current_location = Get-Location
+
 if (Test-Path -LiteralPath "$($script_location)\dist") {
     "Directory dist exists.Removing to setup fresh distribution"
     Remove-Item "$($script_location)\dist" -Recurse
     "Successfully removed dist directory"
 }
 
-New-Item -Path $script_location -Name $spark_build_dir -ItemType "directory"
-#########################################################
-
-#### Prepare python shared library module ##############
-New-Item -Path $script_location -Name $spark_build_dir\lib -ItemType "directory"
-if ($PSBoundParameters.ContainsKey('build')) {
-$build_ver = "_$($build)"
-}
-python $script_location\src\package.py "$($script_location)\$($spark_build_dir)\lib\core$($build_ver).zip" core
-python $script_location\setup.py bdist_wheel -d $wheel_dir
-# Compress-Archive -Path $script_location\src\core -DestinationPath $script_location\$spark_build_dir\lib\core.zip -compressionlevel nocompression
-### Copy any external libraries  #######################
-Copy-Item -Path  $script_location\src\lib\* -Destination $script_location\$spark_build_dir\lib\
-########################################################
-### Copy any spark jobs  #######################
-New-Item -Path $script_location -Name $spark_build_dir\job -ItemType "directory"
-Copy-Item -Path  $script_location\src\job\* -Destination $script_location\$spark_build_dir\job\
-########################################################
+New-Item -Path $script_location -Name $spark_config_dir  -ItemType "directory"
+New-Item -Path $script_location -Name $sql_config_dir  -ItemType "directory"
+New-Item -Path $script_location -Name $mwaairflow_dir -ItemType "directory"
 
 ########################################################
-### Copy any spark configs  #######################
-New-Item -Path $script_location -Name $spark_build_dir\config -ItemType "directory"
-Copy-Item -Path  $script_location\src\config\* -Destination $script_location\$spark_build_dir\config\
-
+### Copy  spark and sql configs  #######################
+Copy-Item -Path  $script_location\config\spark\* -Destination $script_location\$spark_config_dir\ -Recurse
+Copy-Item -Path  $script_location\config\sql\* -Destination $script_location\$sql_config_dir\ -Recurse
+Copy-Item -Path  $script_location\dags\* -Destination $mwaairflow_dir\ -Recurse
 ########################################################
