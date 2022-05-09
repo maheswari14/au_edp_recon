@@ -26,20 +26,20 @@ env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 dag_name = 'reconciliation_src_to_raw'
 # audit_db_secret = '/npe/postgres/npe-edp-cluster/controldb_{env}/controldb_{env}_writer'.format(env=env)
 
-glue_target_database = [f'raw_zone_{env}_reconciliation']
+glue_target_database = [f'reconciliation_{env}']
 gluerole = '{env}-mwaa-edp-execution-role'.format(env=env)
 execution_timeout = timedelta(minutes=180)  # 3 hours
 
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
-glue_job_arguments = '--appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
+glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
 
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
 
-# Attacama specific arguments
-workflow_id = "MDM:delta_pipeline_01_ec.ewf"
+worker_type='Standard'
+number_of_workers=2
 
 # Sensor specific task
 
@@ -81,7 +81,7 @@ with DAG(
         description='{env} - Pipeline for the Reconciliation data for source to raw layer'.format(env=env.upper()),
         # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
         schedule_interval=None,
-        tags=['Guardian', 'EC', 'Source-to-MDM']
+        tags=['Guardian', 'Reconciliation']
 ) as dag:
     # Start workflow task
     start_workflow = StartWorkflowOperator(
@@ -105,7 +105,9 @@ with DAG(
         env=env,
         glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_participant', layer='sourcetoraw',
                                                      entity='participant'
-                                                     )
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
     )
 
     # Crawler task - run glue crawler
@@ -125,3 +127,4 @@ with DAG(
 
 # Recon source data guardian workflow
 start_workflow >> glue_participant >> crawler_task >> end_workflow
+

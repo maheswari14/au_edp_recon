@@ -1,0 +1,11 @@
+With a as 
+(Select source_system_id,new_master_id,new_mdm_active,source_system,source_system_table,new_participant_type,new_participant_title,new_participant_first_name,new_participant_middle_name,
+new_participant_last_name,new_participant_marital_status,new_participant_date_of_birth,new_participant_deceased_date,new_participant_deceased_flag,new_participant_deceased_proof,
+new_participant_death_certificate_number,new_participant_employee_flag,new_participant_corporate_name,new_participant_abn,new_participant_acn,new_participant_source_valid_flag,
+new_participant_funeral_director_flag,new_participant_corporate_number
+,rank() over (partition by source_system_id,source_system order by change_date desc) as rnk
+from mdm.instance_participant_history)
+
+select  count(*) as target_count 
+from  a
+where rnk = 1

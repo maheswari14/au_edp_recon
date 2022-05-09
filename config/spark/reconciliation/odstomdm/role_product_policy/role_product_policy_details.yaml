@@ -1,0 +1,35 @@
+[onevue]
+source_entity: ods:onevue:tblcustomeraccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/onevue/role_product_policy_onevue_tblcustomeraccount_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/onevue/role_product_policy_onevue_instance_target.sql
+
+[principal]
+source_entity: ods:principal:ownr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/principal/role_product_policy_principal_ownr_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/principal/role_product_policy_principal_instance_target.sql
+
+[principal_agent]
+source_entity: ods:principal_agent:cagt
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/principal_agent/role_product_policy_principal_agent_cagt_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/principal_agent/role_product_policy_principal_agent_instance_target.sql
+
+[ros]
+source_entity: ods:ros:coverage
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/ros/role_product_policy_ros_coverage_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/ros/role_product_policy_ros_instance_target.sql
+
+[sam]
+source_entity: ods:sam:covered_owned
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/sam/role_product_policy_sam_covered_owned_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/sam/role_product_policy_sam_instance_target.sql
+
+[ultracs]
+source_entity: ods:ultracs:accountrel
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/ultracs/role_product_policy_ultracs_accountrel_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/ultracs/role_product_policy_ultracs_instance_target.sql

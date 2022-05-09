@@ -1,0 +1,10 @@
+[ec]
+source_entity: raw:peoplepoint:employee
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ec/ec_employee_source.sql
+target_entity: ods:ec:employee
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ec/ec_employee_target.sql
+[peoplepoint]
+source_entity: raw:peoplepoint:custtable
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_custtable_source.sql
+target_entity: ods:peoplepoint:custtable
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_custtable_target.sql

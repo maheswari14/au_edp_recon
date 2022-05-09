@@ -1,0 +1,5 @@
+[contactinstance]
+source_entity: mdm:contact:c_contact_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/contact/contact_instance_source.sql
+target_entity: icdb:instance:contact
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/contact/contact_instance_target.sql
