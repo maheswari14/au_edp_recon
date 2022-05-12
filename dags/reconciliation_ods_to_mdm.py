@@ -40,7 +40,7 @@ glue_pool_name = "glue_vpc_pool_subnetA"
 
 #worker_type='G.1X'
 worker_type='Standard'
-number_of_workers=4
+number_of_workers=8
 
 # Crawler task specific
 
@@ -248,5 +248,7 @@ with DAG(
     )
 
 # Recon source data guardian workflow
-start_workflow >> glue_participant >> glue_contact >> crawler_task >> end_workflow
+glue_tasks = [glue_participant, glue_contact, glue_address, glue_product_policy, glue_role_product_policy,
+              glue_service, glue_role_service, glue_employment]
+start_workflow >> glue_tasks >> crawler_task >> end_workflow
 
