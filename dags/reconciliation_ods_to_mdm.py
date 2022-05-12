@@ -80,7 +80,6 @@ with DAG(
     )
 
     # Run glue tasks
-
     # entity: participant
     glue_participant = AwsGlueJobOperator(
         task_id='glue_participant',
@@ -100,7 +99,139 @@ with DAG(
         worker_type=worker_type,
         number_of_workers=number_of_workers
     )
-
+    # entity: Contact
+    glue_contact = AwsGlueJobOperator(
+        task_id='glue_contact',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_contact', layer='odstomdm',
+                                                     entity='contact'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: address
+    glue_address = AwsGlueJobOperator(
+        task_id='glue_address',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_address', layer='odstomdm',
+                                                     entity='address'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: product_policy
+    glue_product_policy = AwsGlueJobOperator(
+        task_id='glue_product_policy',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_product_policy', layer='odstomdm',
+                                                     entity='product_policy'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: role_product_policy
+    glue_role_product_policy = AwsGlueJobOperator(
+        task_id='glue_role_product_policy',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_role_product_policy', layer='odstomdm',
+                                                     entity='role_product_policy'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: service
+    glue_service = AwsGlueJobOperator(
+        task_id='glue_service',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_service', layer='odstomdm',
+                                                     entity='service'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: role_service
+    glue_role_service = AwsGlueJobOperator(
+        task_id='glue_role_service',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_role_service', layer='odstomdm',
+                                                     entity='role_service'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: employment
+    glue_employment = AwsGlueJobOperator(
+        task_id='glue_employment',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_employment', layer='odstomdm',
+                                                     entity='employment'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
     # Crawler task - run glue crawler
     crawler_task = GlueCrawlerOperator(
         task_id='GlueCrawlerRaw',
@@ -117,5 +248,5 @@ with DAG(
     )
 
 # Recon source data guardian workflow
-start_workflow >> glue_participant >> crawler_task >> end_workflow
+start_workflow >> glue_participant >> glue_contact >> crawler_task >> end_workflow
 

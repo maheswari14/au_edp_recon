@@ -93,7 +93,7 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_xxx', layer='rawtoods',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods', layer='rawtoods',
                                                      entity='all_entities'
                                                      ),
         worker_type=worker_type,
