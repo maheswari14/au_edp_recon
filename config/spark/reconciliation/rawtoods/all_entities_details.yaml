@@ -69,3 +69,87 @@ source_entity: raw:peoplepoint:ecl_acmfacilitytable
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_source.sql
 target_entity: ods:peoplepoint:ecl_acmfacilitytable
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_target.sql
+#
+# ==========================================================================================================================
+# SQL location for reconciling Procura tables between the RAW and ODS layer
+# ==========================================================================================================================
+[procura-clients]
+source_entity: raw:procura:clients
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_source.sql
+target_entity: ods:procura:clients
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_target.sql
+#
+[procura-cltdept]
+source_entity: raw:procura:cltdept
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_cltdept_source.sql
+target_entity: ods:procura:cltdept
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_cltdept_target.sql
+#
+[procura-funders]
+source_entity: raw:procura:funders
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_funders_source.sql
+target_entity: ods:procura:funders
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_funders_target.sql
+#
+[procura-departments]
+source_entity: raw:procura:departments
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_departments_source.sql
+target_entity: ods:procura:departments
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_departments_target.sql
+#
+[procura-orders]
+source_entity: raw:procura:orders
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_orders_source.sql
+target_entity: ods:procura:orders
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_orders_target.sql
+#
+# ==========================================================================================================================
+# SQL location for reconciling Xplan tables between the RAW and ODS layer
+# ==========================================================================================================================
+[xplan-adviser_contact]
+source_entity: raw:xplan:adviser_contact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_contact_source.sql
+target_entity: ods:xplan:adviser_contact
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_contact_target.sql
+#
+[xplan-adviser_address]
+source_entity: raw:xplan:adviser_address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_address_source.sql
+target_entity: ods:xplan:adviser_address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_address_target.sql
+#
+[xplan-client_contact]
+source_entity: raw:xplan:client_contact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_contact_source.sql
+target_entity: ods:xplan:client_contact
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_contact_target.sql
+#
+[xplan-client_address]
+source_entity: raw:xplan:client_address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_address_source.sql
+target_entity: ods:xplan:client_address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_address_target.sql
+#
+[xplan-commpay]
+source_entity: raw:xplan:commpay
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_commpay_source.sql
+target_entity: ods:xplan:commpay
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_commpay_target.sql
+#
+[xplan-adviser_data]
+source_entity: raw:xplan:adviser_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_data_source.sql
+target_entity: ods:xplan:adviser_data
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_data_target.sql
+#
+[xplan-client_adviser]
+source_entity: raw:xplan:client_adviser
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_adviser_source.sql
+target_entity: ods:xplan:client_adviser
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_adviser_target.sql
+#
+[xplan-client_data]
+source_entity: raw:xplan:client_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_data_source.sql
+target_entity: ods:xplan:client_data
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_data_target.sql
