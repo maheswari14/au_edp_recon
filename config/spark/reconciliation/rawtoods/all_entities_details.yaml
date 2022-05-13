@@ -258,3 +258,129 @@ source_entity: raw:ultracs:clientcontact
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_clientcontact_source.sql
 target_entity: ods:ultracs:clientcontact
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_clientcontact_target.sql
+#
+# ==========================================================================================================================
+# SQL location for reconciling WHICS tables between the RAW and ODS layer
+# ==========================================================================================================================
+[whics-tw303]
+source_entity: raw:whics:tw303
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw303_source.sql
+target_entity: ods:whics:tw303
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw303_target.sql
+#
+[whics-tw304]
+source_entity: raw:whics:tw304
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw304_source.sql
+target_entity: ods:whics:tw304
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw304_target.sql
+#
+[whics-tw202]
+source_entity: raw:whics:tw202
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202_source.sql
+target_entity: ods:whics:tw202
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202_target.sql
+#
+[whics-tw208]
+source_entity: raw:whics:tw208
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw208_source.sql
+target_entity: ods:whics:tw208
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw208_target.sql
+#
+[whics-tw285]
+source_entity: raw:whics:tw285
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw285_source.sql
+target_entity: ods:whics:tw285
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw285_target.sql
+#
+[whics-tw241]
+source_entity: raw:whics:tw241
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw241_source.sql
+target_entity: ods:whics:tw241
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw241_target.sql
+#
+[whics-tw301]
+source_entity: raw:whics:tw301
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw301_source.sql
+target_entity: ods:whics:tw301
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw301_target.sql
+#
+[whics-tw201]
+source_entity: raw:whics:tw201
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw201_source.sql
+target_entity: ods:whics:tw201
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw201_target.sql
+#
+[whics-tw202d]
+source_entity: raw:whics:tw202d
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202d_source.sql
+target_entity: ods:whics:tw202d
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202d_target.sql
+#
+[whics-tw207]
+source_entity: raw:whics:tw207
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw207_source.sql
+target_entity: ods:whics:tw207
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw207_target.sql
+#
+[whics-tw070d]
+source_entity: raw:whics:tw070d
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw070d_source.sql
+target_entity: ods:whics:tw070d
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw070d_target.sql
+#
+# ==========================================================================================================================
+# SQL location for reconciling ROS tables between the RAW and ODS layer
+# ==========================================================================================================================
+[ros-address]
+source_entity: raw:ros:address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_address_source.sql
+target_entity: ods:ros:address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_address_target.sql
+#
+[ros-person]
+source_entity: raw:ros:person
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_person_source.sql
+target_entity: ods:ros:person
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_person_target.sql
+#
+[ros-product_holding_fo_pharmacy]
+source_entity: raw:ros:product_holding_fo_pharmacy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_pharmacy_source.sql
+target_entity: ods:ros:product_holding_fo_pharmacy
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_pharmacy_target.sql
+#
+[ros-coverage_type]
+source_entity: raw:ros:coverage_type
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_type_source.sql
+target_entity: ods:ros:coverage_type
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_type_target.sql
+#
+[ros-salutation]
+source_entity: raw:ros:salutation
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_salutation_source.sql
+target_entity: ods:ros:salutation
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_salutation_target.sql
+#
+[ros-marital_status]
+source_entity: raw:ros:marital_status
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_marital_status_source.sql
+target_entity: ods:ros:marital_status
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_marital_status_target.sql
+#
+[ros-coverage]
+source_entity: raw:ros:coverage
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_source.sql
+target_entity: ods:ros:coverage
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_target.sql
+#
+[ros-product_holding_fo]
+source_entity: raw:ros:product_holding_fo
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_source.sql
+target_entity: ods:ros:product_holding_fo
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_target.sql
+#
+[ros-deceased_source]
+source_entity: raw:ros:deceased_source
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_deceased_source_source.sql
+target_entity: ods:ros:deceased_source
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_deceased_source_target.sql
