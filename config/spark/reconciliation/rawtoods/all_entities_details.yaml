@@ -384,3 +384,36 @@ source_entity: raw:ros:deceased_source
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_deceased_source_source.sql
 target_entity: ods:ros:deceased_source
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_deceased_source_target.sql
+#
+# ==========================================================================================================================
+# SQL location for reconciling OneVue tables between the RAW and ODS layer
+# ==========================================================================================================================
+[onevue-tblamlcustomer]
+source_entity: raw:onevue:tblamlcustomer
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblamlcustomer_source.sql
+target_entity: ods:onevue:tblamlcustomer
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblamlcustomer_target.sql
+#
+[onevue-tblcustomeraccount]
+source_entity: raw:onevue:tblcustomeraccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomeraccount_source.sql
+target_entity: ods:onevue:tblcustomeraccount
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomeraccount_target.sql
+#
+[onevue-tblcustomer]
+source_entity: raw:onevue:tblcustomer
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomer_source.sql
+target_entity: ods:onevue:tblcustomer
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomer_target.sql
+#
+[onevue-tblaccount]
+source_entity: raw:onevue:tblaccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblaccount_source.sql
+target_entity: ods:onevue:tblaccount
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblaccount_target.sql
+#
+[onevue-tblproduct]
+source_entity: raw:onevue:tblproduct
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblproduct_source.sql
+target_entity: ods:onevue:tblproduct
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblproduct_target.sql
