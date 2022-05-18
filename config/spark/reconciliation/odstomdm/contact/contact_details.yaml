@@ -228,62 +228,134 @@ source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 target_entity: mdm:instance:c_contact_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/ultracs/contact_workphone_ultracs_contact_instance_target.sql
 
---[xplan-adviser_data]
---source_entity: ods:xplan:adviser_data
---source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/participant_xplan_adviser_data_source.sql
---target_entity: mdm:instance:c_contact_i
---target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/participant_xplan_participant_instance_adviser_data_target.sql
-
 [xplan_clientdata_email]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_email_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_email_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_email_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_email_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_emailother]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_emailother_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_emailother_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_emailother_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_emailother_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_emailwork]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_emailwork_clientdata_xplan_ec_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_emailwork_clientdata_xplan_ec_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_emailwork_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_emailwork_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_homefax]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_homefax_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_homefax_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_homefax_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_homefax_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_homephone]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_homephone_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_homephone_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_homephone_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_homephone_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_mobilephone]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_mobilephone_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_mobilephone_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_mobilephone_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_mobilephone_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_otherphone]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_otherphone_clientdata_xplan_person_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_otherphone_clientdata_xplan_person_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_otherphone_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_otherphone_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_workfax]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_workfax_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_workfax_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_workfax_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_workfax_clientdata_xplan_contact_instance_target.sql
 
 [xplan_clientdata_workphone]
 source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_workphone_clientdata_xplan_source.sql
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_workphone_clientdata_xplan_source.sql
 target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/contact_workphone_clientdata_xplan_contact_instance_target.sql
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/client_data/contact_workphone_clientdata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_email]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_email_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_email_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_emailother]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_emailother_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_emailother_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_emailwork]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_emailwork_advisordata_xplan_ec_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_emailwork_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_homefax]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_homefax_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_homefax_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_homephone]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_homephone_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_homephone_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_mobilephone]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_mobilephone_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_mobilephone_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_otherphone]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_otherphone_advisordata_xplan_person_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_otherphone_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_workfax]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_workfax_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_workfax_advisordata_xplan_contact_instance_target.sql
+
+[xplan_advisordata_workphone]
+source_entity: ods:xplan:advisor_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_workphone_advisordata_xplan_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_workphone_advisordata_xplan_contact_instance_target.sql
+
+[_workphone]
+source_entity: ods:whics:clientcontact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_workphone_whics_clientcontact_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_workphone_whicscontact_instance_target.sql
+
+[whics_homephone]
+source_entity: ods:whics:clientcontact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_homephone_whics_clientcontact_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_homephone_whics_contact_instance_target.sql
+
+[whics_contactphone]
+source_entity: ods:whics:clientcontact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_contactphone_whics_clientcontact_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_contactphone_whics_contact_instance_target.sql
+
+[whics_email]
+source_entity: ods:whics:clientcontact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_email_whics_clientcontact_source.sql
+target_entity: mdm:instance:c_contact_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_email_whics_contact_instance_target.sql
