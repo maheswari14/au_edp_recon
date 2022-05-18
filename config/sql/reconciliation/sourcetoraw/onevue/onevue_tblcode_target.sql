@@ -9,6 +9,6 @@ on A.workflow_id=B.workflow_id
 join controldb.workflow_task_audit_logs F
 on C.workflow_task_execution_id=F.workflow_task_execution_id
 where workflow_name='{{params.onevue_workflow_name}}'
-and source_object_name='s3://raw-zone-{{arguments.env}}/landing/onevue/dbo/tblcode/{{date_partition}}'
+and target_object_name='{{params.onevue_target_object_name}}/tblcode/{{date_partition}}'
 and task_name in ('glue-tblcode')
 and date(execution_dt)='{{arguments.workflow_execution_dt}}'
