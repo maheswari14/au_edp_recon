@@ -2,7 +2,7 @@
 # SQL location for reconciling Employee Central tables between the RAW and ODS layer
 # ==========================================================================================================================
 [ec-employee]
-source_entity: raw-zone:landing:ec:employee
+source_entity: raw-zone:raw:ec:employee
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ec/ec_employee_source.sql
 target_entity: ods:ec:employee
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ec/ec_employee_target.sql
@@ -11,61 +11,61 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling PeoplePoint tables between the RAW and ODS layer
 # ==========================================================================================================================
 [peoplepoint-custtable]
-source_entity: raw-zone:landing:peoplepoint:custtable
+source_entity: raw-zone:raw:peoplepoint:custtable
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_custtable_source.sql
 target_entity: ods:peoplepoint:custtable
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_custtable_target.sql
 #
 [peoplepoint-address]
-source_entity: raw-zone:landing:peoplepoint:address
+source_entity: raw-zone:raw:peoplepoint:address
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_address_source.sql
 target_entity: ods:peoplepoint:address
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_address_target.sql
 #
 [peoplepoint-ecl_acmfacilitytype]
-source_entity: raw-zone:landing:peoplepoint:ecl_acmfacilitytype
+source_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytype
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytype_source.sql
 target_entity: ods:peoplepoint:ecl_acmfacilitytype
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytype_target.sql
 #
 [peoplepoint-pptrmrvdirpersonpartydetail]
-source_entity: raw-zone:landing:peoplepoint:pptrmrvdirpersonpartydetail
+source_entity: raw-zone:raw:peoplepoint:pptrmrvdirpersonpartydetail
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_source.sql
 target_entity: ods:peoplepoint:pptrmrvdirpersonpartydetail
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_target.sql
 #
 [peoplepoint-dirpartyaddressrelationship]
-source_entity: raw-zone:landing:peoplepoint:dirpartyaddressrelationship
+source_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationship
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationship_source.sql
 target_entity: ods:peoplepoint:dirpartyaddressrelationship
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationship_target.sql
 #
 [peoplepoint-addresscountryregion]
-source_entity: raw-zone:landing:peoplepoint:addresscountryregion
+source_entity: raw-zone:raw:peoplepoint:addresscountryregion
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_addresscountryregion_source.sql
 target_entity: ods:peoplepoint:addresscountryregion
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_addresscountryregion_target.sql
 #
 [peoplepoint-dirpartyaddressrelationshi1066]
-source_entity: raw-zone:landing:peoplepoint:dirpartyaddressrelationshi1066
+source_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationshi1066
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationshi1066_source.sql
 target_entity: ods:peoplepoint:dirpartyaddressrelationshi1066
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationshi1066_target.sql
 #
 [peoplepoint-ecl_acmaccommodationhistory]
-source_entity: raw-zone:landing:peoplepoint:ecl_acmaccommodationhistory
+source_entity: raw-zone:raw:peoplepoint:ecl_acmaccommodationhistory
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_source.sql
 target_entity: ods:peoplepoint:ecl_acmaccommodationhistory
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_target.sql
 #
 [peoplepoint-ecl_acmresidenttype]
-source_entity: raw-zone:landing:peoplepoint:ecl_acmresidenttype
+source_entity: raw-zone:raw:peoplepoint:ecl_acmresidenttype
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmresidenttype_source.sql
 target_entity: ods:peoplepoint:ecl_acmresidenttype
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmresidenttype_target.sql
 #
 [peoplepoint-ecl_acmfacilitytable]
-source_entity: raw-zone:landing:peoplepoint:ecl_acmfacilitytable
+source_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytable
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_source.sql
 target_entity: ods:peoplepoint:ecl_acmfacilitytable
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_target.sql
@@ -74,31 +74,31 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling Procura tables between the RAW and ODS layer
 # ==========================================================================================================================
 [procura-clients]
-source_entity: raw-zone:landing:procura:clients
+source_entity: raw-zone:raw:procura:clients
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_source.sql
 target_entity: ods:procura:clients
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_target.sql
 #
 [procura-cltdept]
-source_entity: raw-zone:landing:procura:cltdept
+source_entity: raw-zone:raw:procura:cltdept
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_cltdept_source.sql
 target_entity: ods:procura:cltdept
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_cltdept_target.sql
 #
 [procura-funders]
-source_entity: raw-zone:landing:procura:funders
+source_entity: raw-zone:raw:procura:funders
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_funders_source.sql
 target_entity: ods:procura:funders
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_funders_target.sql
 #
 [procura-departments]
-source_entity: raw-zone:landing:procura:departments
+source_entity: raw-zone:raw:procura:departments
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_departments_source.sql
 target_entity: ods:procura:departments
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_departments_target.sql
 #
 [procura-orders]
-source_entity: raw-zone:landing:procura:orders
+source_entity: raw-zone:raw:procura:orders
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_orders_source.sql
 target_entity: ods:procura:orders
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_orders_target.sql
@@ -107,49 +107,49 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling Xplan tables between the RAW and ODS layer
 # ==========================================================================================================================
 [xplan-adviser_contact]
-source_entity: raw-zone:landing:xplan:adviser_contact
+source_entity: raw-zone:raw:xplan:adviser_contact
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_contact_source.sql
 target_entity: ods:xplan:adviser_contact
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_contact_target.sql
 #
 [xplan-adviser_address]
-source_entity: raw-zone:landing:xplan:adviser_address
+source_entity: raw-zone:raw:xplan:adviser_address
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_address_source.sql
 target_entity: ods:xplan:adviser_address
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_address_target.sql
 #
 [xplan-client_contact]
-source_entity: raw-zone:landing:xplan:client_contact
+source_entity: raw-zone:raw:xplan:client_contact
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_contact_source.sql
 target_entity: ods:xplan:client_contact
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_contact_target.sql
 #
 [xplan-client_address]
-source_entity: raw-zone:landing:xplan:client_address
+source_entity: raw-zone:raw:xplan:client_address
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_address_source.sql
 target_entity: ods:xplan:client_address
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_address_target.sql
 #
 [xplan-commpay]
-source_entity: raw-zone:landing:xplan:commpay
+source_entity: raw-zone:raw:xplan:commpay
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_commpay_source.sql
 target_entity: ods:xplan:commpay
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_commpay_target.sql
 #
 [xplan-adviser_data]
-source_entity: raw-zone:landing:xplan:adviser_data
+source_entity: raw-zone:raw:xplan:adviser_data
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_data_source.sql
 target_entity: ods:xplan:adviser_data
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_data_target.sql
 #
 [xplan-client_adviser]
-source_entity: raw-zone:landing:xplan:client_adviser
+source_entity: raw-zone:raw:xplan:client_adviser
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_adviser_source.sql
 target_entity: ods:xplan:client_adviser
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_adviser_target.sql
 #
 [xplan-client_data]
-source_entity: raw-zone:landing:xplan:client_data
+source_entity: raw-zone:raw:xplan:client_data
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_data_source.sql
 target_entity: ods:xplan:client_data
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_data_target.sql
@@ -158,43 +158,43 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling Principal tables between the RAW and ODS layer
 # ==========================================================================================================================
 [principal-diary]
-source_entity: raw-zone:landing:principal:diary
+source_entity: raw-zone:raw:principal:diary
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_diary_source.sql
 target_entity: ods:principal:diary
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_diary_target.sql
 #
 [principal-pepl]
-source_entity: raw-zone:landing:principal:pepl
+source_entity: raw-zone:raw:principal:pepl
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_pepl_source.sql
 target_entity: ods:principal:pepl
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_pepl_target.sql
 #
 [principal-plcy]
-source_entity: raw-zone:landing:principal:plcy
+source_entity: raw-zone:raw:principal:plcy
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_plcy_source.sql
 target_entity: ods:principal:plcy
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_plcy_target.sql
 #
 [principal-ownr]
-source_entity: raw-zone:landing:principal:ownr
+source_entity: raw-zone:raw:principal:ownr
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_ownr_source.sql
 target_entity: ods:principal:ownr
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_ownr_target.sql
 #
 [principal-cagt]
-source_entity: raw-zone:landing:principal:cagt
+source_entity: raw-zone:raw:principal:cagt
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_cagt_source.sql
 target_entity: ods:principal:cagt
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_cagt_target.sql
 #
 [principal-agnt]
-source_entity: raw-zone:landing:principal:agnt
+source_entity: raw-zone:raw:principal:agnt
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_agnt_source.sql
 target_entity: ods:principal:agnt
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_agnt_target.sql
 #
 [principal-cntl]
-source_entity: raw-zone:landing:principal:cntl
+source_entity: raw-zone:raw:principal:cntl
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_cntl_source.sql
 target_entity: ods:principal:cntl
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/principal/principal_cntl_target.sql
@@ -203,25 +203,25 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling SAM tables between the RAW and ODS layer
 # ==========================================================================================================================
 [sam-covered]
-source_entity: raw-zone:landing:sam:covered
+source_entity: raw-zone:raw:sam:covered
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_covered_source.sql
 target_entity: ods:sam:covered
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_covered_target.sql
 #
 [sam-persons]
-source_entity: raw-zone:landing:sam:persons
+source_entity: raw-zone:raw:sam:persons
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_persons_source.sql
 target_entity: ods:sam:persons
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_persons_target.sql
 #
 [sam-policy]
-source_entity: raw-zone:landing:sam:policy
+source_entity: raw-zone:raw:sam:policy
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_policy_source.sql
 target_entity: ods:sam:policy
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_policy_target.sql
 #
 [sam-owned]
-source_entity: raw-zone:landing:sam:owned
+source_entity: raw-zone:raw:sam:owned
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_owned_source.sql
 target_entity: ods:sam:owned
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/sam/sam_owned_target.sql
@@ -230,31 +230,31 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling Ultracs tables between the RAW and ODS layer
 # ==========================================================================================================================
 [ultracs-accountrel]
-source_entity: raw-zone:landing:ultracs:accountrel
+source_entity: raw-zone:raw:ultracs:accountrel
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_accountrel_source.sql
 target_entity: ods:ultracs:accountrel
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_accountrel_target.sql
 #
 [ultracs-tranaccount]
-source_entity: raw-zone:landing:ultracs:tranaccount
+source_entity: raw-zone:raw:ultracs:tranaccount
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_tranaccount_source.sql
 target_entity: ods:ultracs:tranaccount
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_tranaccount_target.sql
 #
 [ultracs-client]
-source_entity: raw-zone:landing:ultracs:client
+source_entity: raw-zone:raw:ultracs:client
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_client_source.sql
 target_entity: ods:ultracs:client
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_client_target.sql
 #
 [ultracs-account]
-source_entity: raw-zone:landing:ultracs:account
+source_entity: raw-zone:raw:ultracs:account
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_account_source.sql
 target_entity: ods:ultracs:account
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_account_target.sql
 #
 [ultracs-clientcontact]
-source_entity: raw-zone:landing:ultracs:clientcontact
+source_entity: raw-zone:raw:ultracs:clientcontact
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_clientcontact_source.sql
 target_entity: ods:ultracs:clientcontact
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_clientcontact_target.sql
@@ -263,67 +263,67 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling WHICS tables between the RAW and ODS layer
 # ==========================================================================================================================
 [whics-tw303]
-source_entity: raw-zone:landing:whics:tw303
+source_entity: raw-zone:raw:whics:tw303
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw303_source.sql
 target_entity: ods:whics:tw303
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw303_target.sql
 #
 [whics-tw304]
-source_entity: raw-zone:landing:whics:tw304
+source_entity: raw-zone:raw:whics:tw304
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw304_source.sql
 target_entity: ods:whics:tw304
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw304_target.sql
 #
 [whics-tw202]
-source_entity: raw-zone:landing:whics:tw202
+source_entity: raw-zone:raw:whics:tw202
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202_source.sql
 target_entity: ods:whics:tw202
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202_target.sql
 #
 [whics-tw208]
-source_entity: raw-zone:landing:whics:tw208
+source_entity: raw-zone:raw:whics:tw208
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw208_source.sql
 target_entity: ods:whics:tw208
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw208_target.sql
 #
 [whics-tw285]
-source_entity: raw-zone:landing:whics:tw285
+source_entity: raw-zone:raw:whics:tw285
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw285_source.sql
 target_entity: ods:whics:tw285
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw285_target.sql
 #
 [whics-tw241]
-source_entity: raw-zone:landing:whics:tw241
+source_entity: raw-zone:raw:whics:tw241
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw241_source.sql
 target_entity: ods:whics:tw241
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw241_target.sql
 #
 [whics-tw301]
-source_entity: raw-zone:landing:whics:tw301
+source_entity: raw-zone:raw:whics:tw301
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw301_source.sql
 target_entity: ods:whics:tw301
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw301_target.sql
 #
 [whics-tw201]
-source_entity: raw-zone:landing:whics:tw201
+source_entity: raw-zone:raw:whics:tw201
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw201_source.sql
 target_entity: ods:whics:tw201
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw201_target.sql
 #
 [whics-tw202d]
-source_entity: raw-zone:landing:whics:tw202d
+source_entity: raw-zone:raw:whics:tw202d
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202d_source.sql
 target_entity: ods:whics:tw202d
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202d_target.sql
 #
 [whics-tw207]
-source_entity: raw-zone:landing:whics:tw207
+source_entity: raw-zone:raw:whics:tw207
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw207_source.sql
 target_entity: ods:whics:tw207
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw207_target.sql
 #
 [whics-tw070d]
-source_entity: raw-zone:landing:whics:tw070d
+source_entity: raw-zone:raw:whics:tw070d
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw070d_source.sql
 target_entity: ods:whics:tw070d
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw070d_target.sql
@@ -332,55 +332,55 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling ROS tables between the RAW and ODS layer
 # ==========================================================================================================================
 [ros-address]
-source_entity: raw-zone:landing:ros:address
+source_entity: raw-zone:raw:ros:address
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_address_source.sql
 target_entity: ods:ros:address
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_address_target.sql
 #
 [ros-person]
-source_entity: raw-zone:landing:ros:person
+source_entity: raw-zone:raw:ros:person
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_person_source.sql
 target_entity: ods:ros:person
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_person_target.sql
 #
 [ros-product_holding_fo_pharmacy]
-source_entity: raw-zone:landing:ros:product_holding_fo_pharmacy
+source_entity: raw-zone:raw:ros:product_holding_fo_pharmacy
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_pharmacy_source.sql
 target_entity: ods:ros:product_holding_fo_pharmacy
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_pharmacy_target.sql
 #
 [ros-coverage_type]
-source_entity: raw-zone:landing:ros:coverage_type
+source_entity: raw-zone:raw:ros:coverage_type
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_type_source.sql
 target_entity: ods:ros:coverage_type
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_type_target.sql
 #
 [ros-salutation]
-source_entity: raw-zone:landing:ros:salutation
+source_entity: raw-zone:raw:ros:salutation
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_salutation_source.sql
 target_entity: ods:ros:salutation
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_salutation_target.sql
 #
 [ros-marital_status]
-source_entity: raw-zone:landing:ros:marital_status
+source_entity: raw-zone:raw:ros:marital_status
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_marital_status_source.sql
 target_entity: ods:ros:marital_status
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_marital_status_target.sql
 #
 [ros-coverage]
-source_entity: raw-zone:landing:ros:coverage
+source_entity: raw-zone:raw:ros:coverage
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_source.sql
 target_entity: ods:ros:coverage
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_coverage_target.sql
 #
 [ros-product_holding_fo]
-source_entity: raw-zone:landing:ros:product_holding_fo
+source_entity: raw-zone:raw:ros:product_holding_fo
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_source.sql
 target_entity: ods:ros:product_holding_fo
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_product_holding_fo_target.sql
 #
 [ros-deceased_source]
-source_entity: raw-zone:landing:ros:deceased_source
+source_entity: raw-zone:raw:ros:deceased_source
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_deceased_source_source.sql
 target_entity: ods:ros:deceased_source
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ros/ros_deceased_source_target.sql
@@ -389,31 +389,31 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 # SQL location for reconciling OneVue tables between the RAW and ODS layer
 # ==========================================================================================================================
 [onevue-tblamlcustomer]
-source_entity: raw-zone:landing:onevue:tblamlcustomer
+source_entity: raw-zone:raw:onevue:tblamlcustomer
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblamlcustomer_source.sql
 target_entity: ods:onevue:tblamlcustomer
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblamlcustomer_target.sql
 #
 [onevue-tblcustomeraccount]
-source_entity: raw-zone:landing:onevue:tblcustomeraccount
+source_entity: raw-zone:raw:onevue:tblcustomeraccount
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomeraccount_source.sql
 target_entity: ods:onevue:tblcustomeraccount
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomeraccount_target.sql
 #
 [onevue-tblcustomer]
-source_entity: raw-zone:landing:onevue:tblcustomer
+source_entity: raw-zone:raw:onevue:tblcustomer
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomer_source.sql
 target_entity: ods:onevue:tblcustomer
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblcustomer_target.sql
 #
 [onevue-tblaccount]
-source_entity: raw-zone:landing:onevue:tblaccount
+source_entity: raw-zone:raw:onevue:tblaccount
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblaccount_source.sql
 target_entity: ods:onevue:tblaccount
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblaccount_target.sql
 #
 [onevue-tblproduct]
-source_entity: raw-zone:landing:onevue:tblproduct
+source_entity: raw-zone:raw:onevue:tblproduct
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblproduct_source.sql
 target_entity: ods:onevue:tblproduct
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/onevue/onevue_tblproduct_target.sql
