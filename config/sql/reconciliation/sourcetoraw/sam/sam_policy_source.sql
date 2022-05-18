@@ -8,7 +8,7 @@ join controldb.workflow A
 on A.workflow_id=B.workflow_id
 join controldb.workflow_task_audit_logs F
 on C.workflow_task_execution_id=F.workflow_task_execution_id
-where workflow_name='sam_src_to_mdm'
+where workflow_name='{{params.sam_workflow_name}}'
 and source_object_name='s3://raw-zone-{{arguments.env}}/landing/sam/policy/{{date_partition}}'
 and task_name in ('glue_policy')
 and date(execution_dt)='{{arguments.workflow_execution_dt}}'
