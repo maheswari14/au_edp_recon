@@ -8,7 +8,7 @@ join controldb.workflow A
 on A.workflow_id=B.workflow_id
 join controldb.workflow_task_audit_logs F
 on C.workflow_task_execution_id=F.workflow_task_execution_id
-where workflow_name='onevue_src_to_mdm'
-and source_object_name='{{params.onevue_source_db}}.dbo.tblAccount'
+where workflow_name='{{params.onevue.workflow_name}}'
+and source_object_name='{{params.onevue_object_name}}.dbo.tblAccount'
 and task_name in ('DMS')
 and date(execution_dt)='{{arguments.workflow_execution_dt}}'
