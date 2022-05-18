@@ -1,0 +1,117 @@
+# ==========================================================================
+# TBC if following configs are required for the source to raw layer
+#       export_detail_reconciliation
+#       display_diff_sample
+#       reconciliation_type
+#
+# Sources that are databases: 
+#       PeoplePoint
+#       OneVue
+#       Procura
+#       Whics
+#       Ultracs
+#       ROS
+# ==========================================================================
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: all_entities
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  target_db: ataccama-db
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/all_entities_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    override_target_db: dev_ods_db       
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: PeoplePointTest
+    peoplepoint_target_object_name: s3://raw-zone-dev/raw/peoplepoint/dbo
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-dev/landing/ec
+    ec_target_object_name: s3://raw-zone-dev/raw/ec
+tst:
+  jinjamapper:
+    override_target_db: tst_ods_db    
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: PeoplePointTest
+    peoplepoint_target_object_name: s3://raw-zone-tst/raw/peoplepoint/dbo
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-tst/landing/ec
+    ec_target_object_name: s3://raw-zone-tst/raw/ec
+stg:
+  jinjamapper:
+    override_target_db: ods_db        
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: peoplepoint_prod
+    peoplepoint_target_object_name: s3://raw-zone-stg/raw/peoplepoint/dbo
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-stg/landing/ec
+    ec_target_object_name: s3://raw-zone-stg/raw/ec
+    onevue_workflow_name: onevue_src_to_mdm
+    onevue_source_object_name: OneVue
+    onevue_target_object_name: s3://raw-zone-stg/raw/onevue/dbo
+    procura_workflow_name: procura_src_to_mdm
+    procura_source_object_name: AUDB_IALProcura_Prod
+    procura_onevue_target_object_name: s3://raw-zone-stg/raw/procura/dbo
+    whics_workflow_name: whics_src_to_mdm
+    whics_source_object_name: auf.whics
+    whics_target_object_name: s3://raw-zone-stg/raw/whics/whics
+    ultracs_workflow_name: ultracs_src_to_mdm
+    ultracs_source_object_name: bscureporting
+    ultracs_target_object_name: s3://raw-zone-stg/raw/ultracs/dbo
+    principal_workflow_name: principal_src_to_mdm
+    principal_source_object_name: s3://raw-zone-stg/landing/principal
+    principal_target_object_name: s3://raw-zone-stg/raw/principal
+    sam_workflow_name: sam_src_to_mdm
+    sam_source_object_name: s3://raw-zone-stg/landing/sam
+    sam_target_object_name: s3://raw-zone-stg/raw/sam
+    ros_workflow_name: ros_src_to_mdm
+    ros_source_object_name: Audb_Ros
+    ros_target_object_name: s3://raw-zone-stg/raw/ros/dbo
+    xplan_workflow_name: xplan_src_to_mdm
+    xplan_source_object_name: s3://raw-zone-stg/landing/xplan
+    xplan_target_object_name: s3://raw-zone-stg/raw/xplan   
+prd:
+  jinjamapper:
+    override_target_db: ods_db
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: peoplepoint_prod
+    peoplepoint_target_object_name: s3://raw-zone-prd/raw/peoplepoint/dbo
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-prd/landing/ec
+    ec_target_object_name: s3://raw-zone-prd/raw/ec
+    onevue_workflow_name: onevue_src_to_mdm
+    onevue_source_object_name: OneVue
+    onevue_target_object_name: s3://raw-zone-prd/raw/onevue/dbo
+    procura_workflow_name: procura_src_to_mdm
+    procura_source_object_name: AUDB_IALProcura_Prod
+    procura_onevue_target_object_name: s3://raw-zone-prd/raw/procura/dbo    
+    whics_workflow_name: whics_src_to_mdm
+    whics_source_object_name: auf.whics
+    whics_target_object_name: s3://raw-zone-prd/raw/whics/whics
+    ultracs_workflow_name: ultracs_src_to_mdm
+    ultracs_source_object_name: bscureporting
+    ultracs_target_object_name: s3://raw-zone-prd/raw/ultracs/dbo
+    principal_workflow_name: principal_src_to_mdm
+    principal_source_object_name: s3://raw-zone-prd/landing/principal
+    principal_target_object_name: s3://raw-zone-prd/raw/principal
+    sam_workflow_name: sam_src_to_mdm
+    sam_source_object_name: s3://raw-zone-prd/landing/sam
+    sam_target_object_name: s3://raw-zone-prd/raw/sam
+    ros_workflow_name: ros_src_to_mdm
+    ros_source_object_name: Audb_Ros
+    ros_target_object_name: s3://raw-zone-prd/raw/ros/dbo
+    xplan_workflow_name: xplan_src_to_mdm
+    xplan_source_object_name: s3://raw-zone-prd/landing/xplan
+    xplan_target_object_name: s3://raw-zone-prd/raw/xplan
