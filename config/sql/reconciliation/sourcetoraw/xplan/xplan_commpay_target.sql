@@ -8,7 +8,7 @@ join controldb.workflow A
 on A.workflow_id=B.workflow_id
 join controldb.workflow_task_audit_logs F
 on C.workflow_task_execution_id=F.workflow_task_execution_id
-where workflow_name='xplan_src_to_mdm'
-and source_object_name='s3://raw-zone-{{arguments.env}}/landing/xplan/commpay/{{date_partition}}'
+where workflow_name='{{params.xplan_workflow_name}}'
+and target_object_name='{{params.xplan_target_object_name}}/commpay/{{date_partition}}'
 and task_name in ('glue-commpay')
 and date(execution_dt)='{{arguments.workflow_execution_dt}}'
