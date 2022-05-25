@@ -1,0 +1,8 @@
+
+# ==========================================================================================================================
+# SQL location for reconciling ROS's product_holding_fo_pharmacy entity between the SOURCE and RAW layer
+# ==========================================================================================================================
+source_entity: sqlserver:ros:product_holding_fo_pharmacy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_product_holding_fo_pharmacy_source.sql
+target_entity: raw-zone:raw:ros:product_holding_fo_pharmacy
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_product_holding_fo_pharmacy_target.sql

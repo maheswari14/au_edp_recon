@@ -1,0 +1,8 @@
+
+# ==========================================================================================================================
+# SQL location for reconciling ROS's deceased_source entity between the SOURCE and RAW layer
+# ==========================================================================================================================
+source_entity: sqlserver:ros:deceased_source
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_deceased_source_source.sql
+target_entity: raw-zone:raw:ros:deceased_source
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_deceased_source_target.sql

@@ -1,0 +1,7 @@
+# ==========================================================================================================================
+# SQL location for reconciling EC's employee entity between the Source and RAW layer
+# ==========================================================================================================================
+source_entity: raw-zone:landing:ec:employee
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ec/ec_employee_source.sql
+target_entity: raw-zone:raw:ec:employee
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ec/ec_employee_target.sql

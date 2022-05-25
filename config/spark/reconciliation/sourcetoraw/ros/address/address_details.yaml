@@ -1,0 +1,8 @@
+
+# ==========================================================================================================================
+# SQL location for reconciling ROS's address entity between the SOURCE and RAW layer
+# ==========================================================================================================================
+source_entity: sqlserver:ros:address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_address_source.sql
+target_entity: raw-zone:raw:ros:address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_address_target.sql
