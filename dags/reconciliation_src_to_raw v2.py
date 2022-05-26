@@ -27,7 +27,7 @@ dag_name = 'reconciliation_source_to_raw'
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
-glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{sublayer}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env} --override_default_failure_on_mismatch True'
+glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{sublayer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env} --override_default_failure_on_mismatch True'
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
 #worker_type='G.1X'
