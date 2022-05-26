@@ -1,0 +1,49 @@
+# ==========================================================================
+# TBC if following configs are required for the source to raw layer
+#       export_detail_reconciliation
+#       display_diff_sample
+#       reconciliation_type
+# ==========================================================================
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: all_entities
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  #target_db: ataccama-db
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/ec/employee/employee_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    #override_target_db: dev_ods_db       
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-dev/landing/ec
+    ec_target_object_name: s3://raw-zone-dev/raw/ec
+tst:
+  jinjamapper:
+    #override_target_db: tst_ods_db    
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-tst/landing/ec
+    ec_target_object_name: s3://raw-zone-tst/raw/ec
+stg:
+  jinjamapper:
+    #override_target_db: ods_db        
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-stg/landing/ec
+    ec_target_object_name: s3://raw-zone-stg/raw/ec
+prd:
+  jinjamapper:
+    #override_target_db: ods_db
+    ec_workflow_name: ec_src_to_mdm
+    ec_source_object_name: s3://raw-zone-prd/landing/ec
+    ec_target_object_name: s3://raw-zone-prd/raw/ec
