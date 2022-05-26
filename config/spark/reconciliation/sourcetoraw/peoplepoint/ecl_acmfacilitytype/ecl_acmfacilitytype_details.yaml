@@ -1,6 +1,7 @@
 # ==========================================================================================================================
 # SQL location for reconciling PeoplePoint's ecl_acmfacilitytype entity between the Source and RAW layer
 # ==========================================================================================================================
+[peoplepoint-ecl_acmfacilitytype]
 source_entity: sqlserver:peoplepoint:ecl_acmfacilitytype
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_ecl_acmfacilitytype_source.sql
 target_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytype

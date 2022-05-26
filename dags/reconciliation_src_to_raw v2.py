@@ -22,7 +22,7 @@ from operators.dependency_operator import DependencyOperator
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
 env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 
-dag_name = 'reconciliation_source_to_raw'
+dag_name = 'reconciliation_source_to_raw_v2'
 
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
