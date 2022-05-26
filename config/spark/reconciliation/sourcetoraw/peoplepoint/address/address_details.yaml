@@ -1,6 +1,7 @@
 # ==========================================================================================================================
 # SQL location for reconciling PeoplePoint's address entity between the Source and RAW layer
 # ==========================================================================================================================
+[peoplepoint-address]
 source_entity: sqlserver:peoplepoint:address
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_address_source.sql
 target_entity: raw-zone:raw:peoplepoint:address

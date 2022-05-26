@@ -1,6 +1,7 @@
 # ==========================================================================================================================
 # SQL location for reconciling PeoplePoint's ecl_acmaccommodationhistory between the Source and RAW layer
 # ==========================================================================================================================
+[peoplepoint-ecl_acmaccommodationhistory]
 source_entity: sqlserver:peoplepoint:ecl_acmaccommodationhistory
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_source.sql
 target_entity: raw-zone:raw:peoplepoint:ecl_acmaccommodationhistory

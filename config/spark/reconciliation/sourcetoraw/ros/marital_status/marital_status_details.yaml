@@ -1,7 +1,7 @@
-
 # ==========================================================================================================================
 # SQL location for reconciling ROS's marital_status entity between the SOURCE and RAW layer
 # ==========================================================================================================================
+[ros-marital_status]
 source_entity: sqlserver:ros:marital_status
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_marital_status_source.sql
 target_entity: raw-zone:raw:ros:marital_status

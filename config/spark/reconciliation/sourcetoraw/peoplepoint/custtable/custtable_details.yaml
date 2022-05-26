@@ -1,6 +1,7 @@
 # ==========================================================================================================================
 # SQL location for reconciling PeoplePoint's custtable entity between the Source and RAW layer
 # ==========================================================================================================================
+[peoplepoint-custtable]
 source_entity: sqlserver:peoplepoint:custtable
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_custtable_source.sql
 target_entity: raw-zone:raw:peoplepoint:custtable

@@ -1,7 +1,7 @@
-
 # ==========================================================================================================================
 # SQL location for reconciling ROS's coverage_type entity between the SOURCE and RAW layer
 # ==========================================================================================================================
+[ros-coverage_type]
 source_entity: sqlserver:ros:coverage_type
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_coverage_type_source.sql
 target_entity: raw-zone:raw:ros:coverage_type
