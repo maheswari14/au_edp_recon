@@ -9,7 +9,7 @@ default:
   class_name: Reconcile
   module_name: core.spark.reconciliation.reconcile
   layer: 'source_to_raw'
-  entity: all_entities
+  entity: ecl_acmfacilitytype
   source_format: jdbc
   source_dbconnection: ctrldb-{{arguments.env}}
   target_format: jdbc
