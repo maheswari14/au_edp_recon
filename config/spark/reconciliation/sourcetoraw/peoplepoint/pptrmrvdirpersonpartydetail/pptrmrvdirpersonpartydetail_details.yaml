@@ -1,8 +1,0 @@
-# ==========================================================================================================================
-# SQL location for reconciling PeoplePoint's ecl_acmfacilitytype between the Source and RAW layer
-# ==========================================================================================================================
-[peoplepoint-pptrmrvdirpersonpartydetail]
-source_entity: sqlserver:peoplepoint:pptrmrvdirpersonpartydetail
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_source.sql
-target_entity: raw-zone:raw:peoplepoint:pptrmrvdirpersonpartydetail
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_target.sql

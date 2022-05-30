@@ -1,8 +1,0 @@
-# ==========================================================================================================================
-# SQL location for reconciling PeoplePoint's dirpartyaddressrelationship between the Source and RAW layer
-# ==========================================================================================================================
-[peoplepoint-dirpartyaddressrelationship]
-source_entity: sqlserver:peoplepoint:dirpartyaddressrelationship
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_dirpartyaddressrelationship_source.sql
-target_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationship
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/peoplepoint/peoplepoint_dirpartyaddressrelationship_target.sql

@@ -19,32 +19,26 @@ from common.notification import send_failure_notification
 from operators.dependency_operator import DependencyOperator
 
 # Environment specific settings
-# env=
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
 env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 
 dag_name = 'reconciliation_ods_to_mdm'
-# audit_db_secret = '/npe/postgres/npe-edp-cluster/controldb_{env}/controldb_{env}_writer'.format(env=env)
-
-glue_target_database = [f'reconciliation_{env}']
-gluerole = '{env}-mwaa-edp-execution-role'.format(env=env)
-execution_timeout = timedelta(minutes=180)  # 3 hours
 
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
 glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
-
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
-
 #worker_type='G.1X'
 worker_type='Standard'
 number_of_workers=4
+execution_timeout = timedelta(minutes=180)  # 3 hours
 
 # Crawler task specific
-
 s3_source_paths = ['s3://raw-zone-{env}/reconciliation'.format(env=env)]
+gluerole = '{env}-mwaa-edp-execution-role'.format(env=env)
+glue_target_database = [f'reconciliation_{env}']
 
 default_args = {
     'owner': 'airflow',
@@ -69,11 +63,12 @@ default_args = {
 with DAG(
         dag_id=dag_name,
         default_args=default_args,
-        description='{env} - Pipeline for the Reconciliation data for ods to mdm layer'.format(env=env.upper()),
+        description='{env} - Pipeline for the reconciliation of the ods to mdm layer'.format(env=env.upper()),
         # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
         schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
+
     # Start workflow task
     start_workflow = StartWorkflowOperator(
         task_id='StartWorkflow'
@@ -103,7 +98,7 @@ with DAG(
 
     # Crawler task - run glue crawler
     crawler_task = GlueCrawlerOperator(
-        task_id='GlueCrawlerRaw',
+        task_id='GlueCrawlerReconciliation',
         glue_crawler_role=gluerole,
         glue_source_paths=s3_source_paths,
         source_system='s3',
@@ -116,6 +111,6 @@ with DAG(
         task_id='EndWorkflow'
     )
 
-# Recon source data guardian workflow
+# Recon workflow
 start_workflow >> glue_participant >> crawler_task >> end_workflow
 

@@ -1,8 +1,0 @@
-# ==========================================================================================================================
-# SQL location for reconciling ROS's person entity between the SOURCE and RAW layer
-# ==========================================================================================================================
-[ros-person]
-source_entity: sqlserver:ros:person
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_person_source.sql
-target_entity: raw-zone:raw:ros:person
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_person_target.sql
