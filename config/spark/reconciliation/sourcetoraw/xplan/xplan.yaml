@@ -1,0 +1,38 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: xplan
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/xplan/xplan_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    xplan_workflow_name: xplan_src_to_mdm
+    xplan_source_object_name: s3://raw-zone-dev/landing/xplan
+    xplan_target_object_name: s3://raw-zone-dev/raw/xplan   
+tst:
+  jinjamapper:
+    xplan_workflow_name: xplan_src_to_mdm
+    xplan_source_object_name: s3://raw-zone-tst/landing/xplan
+    xplan_target_object_name: s3://raw-zone-tst/raw/xplan   
+stg:
+  jinjamapper:
+    xplan_workflow_name: xplan_src_to_mdm
+    xplan_source_object_name: s3://raw-zone-stg/landing/xplan
+    xplan_target_object_name: s3://raw-zone-stg/raw/xplan   
+prd:
+  jinjamapper:
+    xplan_workflow_name: xplan_src_to_mdm
+    xplan_source_object_name: s3://raw-zone-prd/landing/xplan
+    xplan_target_object_name: s3://raw-zone-prd/raw/xplan

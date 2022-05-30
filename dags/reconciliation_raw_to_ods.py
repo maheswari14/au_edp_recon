@@ -19,31 +19,26 @@ from common.notification import send_failure_notification
 from operators.dependency_operator import DependencyOperator
 
 # Environment specific settings
-# env=
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
 env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 
 dag_name = 'reconciliation_raw_to_ods'
-# audit_db_secret = '/npe/postgres/npe-edp-cluster/controldb_{env}/controldb_{env}_writer'.format(env=env)
-
-glue_target_database = [f'reconciliation_{env}']
-gluerole = '{env}-mwaa-edp-execution-role'.format(env=env)
-execution_timeout = timedelta(minutes=180)  # 3 hours
 
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
-glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
-
+glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env} --override_default_failure_on_mismatch True'
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
-
 #worker_type='G.1X'
 worker_type='Standard'
 number_of_workers=4
+execution_timeout = timedelta(minutes=180)  # 3 hours
 
 # Crawler task specific
 s3_source_paths = ['s3://raw-zone-{env}/reconciliation'.format(env=env)]
+gluerole = '{env}-mwaa-edp-execution-role'.format(env=env)
+glue_target_database = [f'reconciliation_{env}']
 
 default_args = {
     'owner': 'airflow',
@@ -68,11 +63,12 @@ default_args = {
 with DAG(
         dag_id=dag_name,
         default_args=default_args,
-        description='{env} - Pipeline for the Reconciliation data for raw to ods layer'.format(env=env.upper()),
+        description='{env} - Pipeline for the reconciliation of the raw to ODS layer'.format(env=env.upper()),
         # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
         schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
+
     # Start workflow task
     start_workflow = StartWorkflowOperator(
         task_id='StartWorkflow'
@@ -80,9 +76,9 @@ with DAG(
 
     # Run glue tasks
 
-    # table:
-    glue_participant = AwsGlueJobOperator(
-        task_id='glue_participant',
+    # source system: ec
+    glue_ec_all_entities = AwsGlueJobOperator(
+        task_id='glue_ec_all_entities',
         job_name=glue_job_name,
         glue_script_location=glue_script_location,
         glue_job_py_files=glue_job_py_files,
@@ -93,8 +89,179 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_xxx', layer='rawtoods',
-                                                     entity='all_entities'
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_ec_all_entities', layer='rawtoods',
+                                                     entity='ec'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source system: peoplepoint
+    glue_peoplepoint_all_entities = AwsGlueJobOperator(
+        task_id='glue_peoplepoint_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_peoplepoint_all_entities', layer='rawtoods',
+                                                     entity='peoplepoint'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: ros
+    glue_ros_all_entities = AwsGlueJobOperator(
+        task_id='glue_ros_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_ros_all_entities', layer='rawtoods',
+                                                     entity='ros'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: principal
+    glue_principal_all_entities = AwsGlueJobOperator(
+        task_id='glue_principal_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_principal_all_entities', layer='rawtoods',
+                                                     entity='principal'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: onevue
+    glue_onevue_all_entities = AwsGlueJobOperator(
+        task_id='glue_onevue_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_onevue_all_entities', layer='rawtoods',
+                                                     entity='onevue'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: sam
+    glue_sam_all_entities = AwsGlueJobOperator(
+        task_id='glue_sam_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_sam_all_entities', layer='rawtoods',
+                                                     entity='sam'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: ultracs
+    glue_ultracs_all_entities = AwsGlueJobOperator(
+        task_id='glue_ultracs_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_ultracs_all_entities', layer='rawtoods',
+                                                     entity='ultracs'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: whics
+    glue_whics_all_entities = AwsGlueJobOperator(
+        task_id='glue_whics_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_whics_all_entities', layer='rawtoods',
+                                                     entity='whics'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: xplan
+    glue_xplan_all_entities = AwsGlueJobOperator(
+        task_id='glue_xplan_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_xplan_all_entities', layer='rawtoods',
+                                                     entity='xplan'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # source_system: procura
+    glue_procura_all_entities = AwsGlueJobOperator(
+        task_id='glue_procura_all_entities',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_procura_all_entities', layer='rawtoods',
+                                                     entity='procura'
                                                      ),
         worker_type=worker_type,
         number_of_workers=number_of_workers
@@ -102,7 +269,7 @@ with DAG(
 
     # Crawler task - run glue crawler
     crawler_task = GlueCrawlerOperator(
-        task_id='GlueCrawlerRaw',
+        task_id='GlueCrawlerReconciliation',
         glue_crawler_role=gluerole,
         glue_source_paths=s3_source_paths,
         source_system='s3',
@@ -115,6 +282,26 @@ with DAG(
         task_id='EndWorkflow'
     )
 
-# Recon source data guardian workflow
-start_workflow >> glue_participant >> crawler_task >> end_workflow
+# Recon tasks by source system
+ec_tasks = [glue_ec_all_entities]
+peoplepoint_tasks =  [glue_peoplepoint_all_entities]
+ros_tasks = [glue_ros_all_entities]
+principal_tasks = [glue_principal_all_entities]
+onevue_tasks = [glue_onevue_all_entities]
+sam_tasks = [glue_sam_all_entities]
+ultracs_tasks = [glue_ultracs_all_entities]
+whics_tasks = [glue_whics_all_entities]
+xplan_tasks = [glue_xplan_all_entities]
+procura_tasks = [glue_procura_all_entities]
 
+# Recon workflow
+start_workflow >> ec_tasks >> crawler_task >> end_workflow
+start_workflow >> peoplepoint_tasks >> crawler_task >> end_workflow
+start_workflow >> ros_tasks >> crawler_task >> end_workflow
+start_workflow >> principal_tasks >> crawler_task >> end_workflow
+start_workflow >> onevue_tasks >> crawler_task >> end_workflow
+start_workflow >> sam_tasks >> crawler_task >> end_workflow
+start_workflow >> ultracs_tasks >> crawler_task >> end_workflow
+start_workflow >> whics_tasks >> crawler_task >> end_workflow
+start_workflow >> xplan_tasks >> crawler_task >> end_workflow
+start_workflow >> procura_tasks >> crawler_task >> end_workflow

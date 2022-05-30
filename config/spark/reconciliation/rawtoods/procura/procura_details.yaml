@@ -1,0 +1,32 @@
+# ==========================================================================================================================
+# SQL location for reconciling Procura source system tables between the RAW and ODS layer
+# ==========================================================================================================================
+[procura-clients]
+source_entity: raw-zone:raw:procura:clients
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_source.sql
+target_entity: ods:procura:clients
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_target.sql
+#
+[procura-cltdept]
+source_entity: raw-zone:raw:procura:cltdept
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_cltdept_source.sql
+target_entity: ods:procura:cltdept
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_cltdept_target.sql
+#
+[procura-funders]
+source_entity: raw-zone:raw:procura:funders
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_funders_source.sql
+target_entity: ods:procura:funders
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_funders_target.sql
+#
+[procura-departments]
+source_entity: raw-zone:raw:procura:departments
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_departments_source.sql
+target_entity: ods:procura:departments
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_departments_target.sql
+#
+[procura-orders]
+source_entity: raw-zone:raw:procura:orders
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_orders_source.sql
+target_entity: ods:procura:orders
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_orders_target.sql
