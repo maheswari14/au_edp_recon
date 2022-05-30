@@ -22,7 +22,7 @@ from operators.dependency_operator import DependencyOperator
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
 env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 
-dag_name = 'reconciliation_source_to_raw'
+dag_name = 'reconciliation_source_to_raw_v3'
 
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
@@ -150,9 +150,9 @@ with DAG(
     )
 
 # Recon tasks by source system
-ec_tasks = [glue_ec_all_entities]
-peoplepoint_tasks =  [glue_peoplepoint_all_entities]
-ros_tasks = [glue_ros_all_entities]
+ec_tasks = [glue_ec_employee]
+peoplepoint_tasks =  [glue_peoplepoint_address]
+ros_tasks = [glue_ros_address]
 
 # Recon workflow
 start_workflow >> ec_tasks >> crawler_task >> end_workflow
