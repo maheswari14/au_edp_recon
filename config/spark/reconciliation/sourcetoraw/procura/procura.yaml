@@ -1,0 +1,38 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: procura
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/procura/procura_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    procura_workflow_name: procura_src_to_mdm
+    procura_source_object_name: AUDB_IALProcura_Sand.dbo
+    procura_target_object_name: s3://raw-zone-dev/raw/procura/dbo
+tst:
+  jinjamapper:
+    procura_workflow_name: procura_src_to_mdm
+    procura_source_object_name: AUDB_IALProcura_Sand.dbo
+    procura_target_object_name: s3://raw-zone-tst/raw/procura/dbo
+stg:
+  jinjamapper:
+    procura_workflow_name: procura_src_to_mdm
+    procura_source_object_name: AUDB_IALProcura_Prod.dbo
+    procura_target_object_name: s3://raw-zone-stg/raw/procura/dbo
+prd:
+  jinjamapper:
+    procura_workflow_name: procura_src_to_mdm
+    procura_source_object_name: AUDB_IALProcura_Prod.dbo
+    procura_target_object_name: s3://raw-zone-prd/raw/procura/dbo    

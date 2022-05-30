@@ -1,0 +1,32 @@
+# ==========================================================================================================================
+# SQL location for reconciling OneVue source system tables between the SOURCE and RAW layer
+# ==========================================================================================================================
+[onevue-tblamlcustomer]
+source_entity: sqlserver:onevue:tblamlcustomer
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblamlcustomer_source.sql
+target_entity: raw-zone:raw:onevue:tblamlcustomer
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblamlcustomer_target.sql
+#
+[onevue-tblcustomeraccount]
+source_entity: sqlserver:onevue:tblcustomeraccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblcustomeraccount_source.sql
+target_entity: raw-zone:raw:onevue:tblcustomeraccount
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblcustomeraccount_target.sql
+#
+[onevue-tblcustomer]
+source_entity: sqlserver:onevue:tblcustomer
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblcustomer_source.sql
+target_entity: raw-zone:raw:onevue:tblcustomer
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblcustomer_target.sql
+#
+[onevue-tblaccount]
+source_entity: sqlserver:onevue:tblaccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblaccount_source.sql
+target_entity: raw-zone:raw:onevue:tblaccount
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblaccount_target.sql
+#
+[onevue-tblproduct]
+source_entity: sqlserver:onevue:tblproduct
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblproduct_source.sql
+target_entity: raw-zone:raw:onevue:tblproduct
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/onevue/onevue_tblproduct_target.sql

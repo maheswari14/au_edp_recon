@@ -1,0 +1,36 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'raw_to_ods'
+  entity: principal
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ataccama-{{arguments.env}}
+  target_db: ataccama-db
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/rawtoods/principal/principal_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    override_target_db: dev_ods_db       
+    principal_workflow_name: principal_src_to_mdm
+    principal_source_object_name: s3://raw-zone-dev/landing/principal
+tst:
+  jinjamapper:
+    override_target_db: tst_ods_db
+    principal_workflow_name: principal_src_to_mdm
+    principal_source_object_name: s3://raw-zone-tst/landing/principal
+stg:
+  jinjamapper:
+    override_target_db: ods_db
+    principal_workflow_name: principal_src_to_mdm
+    principal_source_object_name: s3://raw-zone-stg/landing/principal
+prd:
+  jinjamapper:
+    override_target_db: ods_db
+    principal_workflow_name: principal_src_to_mdm
+    principal_source_object_name: s3://raw-zone-prd/landing/principal
