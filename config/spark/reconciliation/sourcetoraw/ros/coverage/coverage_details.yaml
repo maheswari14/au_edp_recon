@@ -1,8 +1,0 @@
-# ==========================================================================================================================
-# SQL location for reconciling ROS's coverage entity between the SOURCE and RAW layer
-# ==========================================================================================================================
-[ros-coverage]
-source_entity: sqlserver:ros:coverage
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_coverage_source.sql
-target_entity: raw-zone:raw:ros:coverage
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_coverage_target.sql

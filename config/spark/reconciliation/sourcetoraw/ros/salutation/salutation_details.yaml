@@ -1,8 +1,0 @@
-# ==========================================================================================================================
-# SQL location for reconciling ROS's salutation entity between the SOURCE and RAW layer
-# ==========================================================================================================================
-[ros-salutation]
-source_entity: sqlserver:ros:salutation
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_salutation_source.sql
-target_entity: raw-zone:raw:ros:salutation
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/ros/ros_salutation_target.sql
