@@ -1,0 +1,38 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: ros
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/ros/ros_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    ros_workflow_name: ros_src_to_mdm
+    ros_source_object_name: AUdb_Ros.dbo
+    ros_target_object_name: s3://raw-zone-dev/raw/ros/dbo
+tst:
+  jinjamapper:
+    ros_workflow_name: ros_src_to_mdm
+    ros_source_object_name: AUdb_Ros.dbo
+    ros_target_object_name: s3://raw-zone-tst/raw/ros/dbo
+stg:
+  jinjamapper:
+    ros_workflow_name: ros_src_to_mdm
+    ros_source_object_name: AUdb_Ros.dbo
+    ros_target_object_name: s3://raw-zone-stg/raw/ros/dbo
+prd:
+  jinjamapper:
+    ros_workflow_name: ros_src_to_mdm
+    ros_source_object_name: AUdb_Ros.dbo
+    ros_target_object_name: s3://raw-zone-prd/raw/ros/dbo

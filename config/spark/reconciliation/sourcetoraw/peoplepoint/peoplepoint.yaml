@@ -1,0 +1,38 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: peoplepoint
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/peoplepoint/peoplepoint_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: PeoplePointTest.dbo
+    peoplepoint_target_object_name: s3://raw-zone-dev/raw/peoplepoint/dbo
+tst:
+  jinjamapper:
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: PeoplePointTest.dbo
+    peoplepoint_target_object_name: s3://raw-zone-tst/raw/peoplepoint/dbo
+stg:
+  jinjamapper:
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: peoplepoint_prod.dbo
+    peoplepoint_target_object_name: s3://raw-zone-stg/raw/peoplepoint/dbo
+prd:
+  jinjamapper:
+    peoplepoint_workflow_name: peoplepoint_src_to_mdm
+    peoplepoint_source_object_name: peoplepoint_prod.dbo
+    peoplepoint_target_object_name: s3://raw-zone-prd/raw/peoplepoint/dbo
