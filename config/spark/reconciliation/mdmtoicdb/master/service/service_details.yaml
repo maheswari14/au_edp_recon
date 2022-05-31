@@ -1,11 +1,5 @@
 [servicemaster]
-source_format: jdbc
 source_entity: mdm:servce:c_service_au_masters
-source_dbconnection: ataccama-{{arguments.env}}
-source_db: ataccama-db
-override_source_db: mdm_db
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/service/service_master_source.sql
-target_format: jdbc
 target_entity: icdb:master:service
-target_dbconnection: icdb-{{arguments.env}}
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/service/service_master_target.sql

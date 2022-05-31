@@ -3,9 +3,29 @@ default:
   class_name: Reconcile
   module_name: core.spark.reconciliation.reconcile
   entity: employment
+  layer: 'mdm_to_icdb'
+  source_format: jdbc
+  source_dbconnection: ataccama-{{arguments.env}}
+  source_db: ataccama-db
+  target_format: jdbc
+  target_dbconnection: icdb-{{arguments.env}}
   export_detail_reconciliation: True
   display_diff_sample: True
   reconciliation_type: 'source_key_count'
-  layer: 'mdm_to_icdb'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
   entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/mdmtoicdb/instance_history/employment/employment_details.yaml
   results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    override_source_db: dev_mdm_db
+tst:
+  jinjamapper:
+    override_source_db: tst_mdm_db
+stg:
+  jinjamapper:
+    override_source_db: mdm_db
+prd:
+  jinjamapper:
+    override_source_db: mdm_db
