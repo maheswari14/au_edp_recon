@@ -283,25 +283,25 @@ with DAG(
     )
 
 # Recon tasks by source system
-ec_tasks = [glue_ec_all_entities]
-peoplepoint_tasks =  [glue_peoplepoint_all_entities]
-ros_tasks = [glue_ros_all_entities]
-principal_tasks = [glue_principal_all_entities]
-onevue_tasks = [glue_onevue_all_entities]
-sam_tasks = [glue_sam_all_entities]
-ultracs_tasks = [glue_ultracs_all_entities]
-whics_tasks = [glue_whics_all_entities]
-xplan_tasks = [glue_xplan_all_entities]
-procura_tasks = [glue_procura_all_entities]
+#ec_tasks = [glue_ec_all_entities]
+#peoplepoint_tasks =  [glue_peoplepoint_all_entities]
+#ros_tasks = [glue_ros_all_entities]
+#principal_tasks = [glue_principal_all_entities]
+#onevue_tasks = [glue_onevue_all_entities]
+#sam_tasks = [glue_sam_all_entities]
+#ultracs_tasks = [glue_ultracs_all_entities]
+#whics_tasks = [glue_whics_all_entities]
+#xplan_tasks = [glue_xplan_all_entities]
+#procura_tasks = [glue_procura_all_entities]
 
 # Recon workflow
-start_workflow >> ec_tasks >> crawler_task >> end_workflow
-start_workflow >> peoplepoint_tasks >> crawler_task >> end_workflow
-start_workflow >> ros_tasks >> crawler_task >> end_workflow
-start_workflow >> principal_tasks >> crawler_task >> end_workflow
-start_workflow >> onevue_tasks >> crawler_task >> end_workflow
-start_workflow >> sam_tasks >> crawler_task >> end_workflow
-start_workflow >> ultracs_tasks >> crawler_task >> end_workflow
-start_workflow >> whics_tasks >> crawler_task >> end_workflow
-start_workflow >> xplan_tasks >> crawler_task >> end_workflow
-start_workflow >> procura_tasks >> crawler_task >> end_workflow
+start_workflow >> glue_ec_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_peoplepoint_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_ros_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_principal_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_onevue_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_sam_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_ultracs_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_whics_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_xplan_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_procura_all_entities >> crawler_task >> end_workflow

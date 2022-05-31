@@ -9,6 +9,9 @@ default:
   target_format: jdbc
   target_dbconnection: ataccama-{{arguments.env}}
   target_db: ataccama-db
+  export_detail_reconciliation: True
+  display_diff_sample: true
+  reconciliation_type: 'source_key_count'
   source_partitioned_read: True
   override_default_failure_on_mismatch: True
   entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/rawtoods/ros/ros_details.yaml

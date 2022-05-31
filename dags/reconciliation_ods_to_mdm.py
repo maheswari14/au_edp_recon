@@ -27,7 +27,9 @@ dag_name = 'reconciliation_ods_to_mdm'
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
-glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env}'
+
+glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env} --override_default_failure_on_mismatch True'
+
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
 #worker_type='G.1X'
@@ -95,6 +97,139 @@ with DAG(
         worker_type=worker_type,
         number_of_workers=number_of_workers
     )
+    # entity: address
+    glue_address = AwsGlueJobOperator(
+        task_id='glue_address',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_address', layer='odstomdm',
+                                                     entity='address'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: contact
+    glue_contact = AwsGlueJobOperator(
+        task_id='glue_contact',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_contact', layer='odstomdm',
+                                                     entity='contact'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: employment
+    glue_employment = AwsGlueJobOperator(
+        task_id='glue_employment',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_employment', layer='odstomdm',
+                                                     entity='employment'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: product_policy
+    glue_product_policy = AwsGlueJobOperator(
+        task_id='glue_product_policy',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_product_policy', layer='odstomdm',
+                                                     entity='product_policy'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: role_product_policy
+    glue_role_product_policy = AwsGlueJobOperator(
+        task_id='glue_role_product_policy',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_role_product_policy', layer='odstomdm',
+                                                     entity='role_product_policy'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: role_service
+    glue_role_service = AwsGlueJobOperator(
+        task_id='glue_role_service',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_role_service', layer='odstomdm',
+                                                     entity='role_service'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
+    # entity: service
+    glue_service = AwsGlueJobOperator(
+        task_id='glue_service',
+        job_name=glue_job_name,
+        glue_script_location=glue_script_location,
+        glue_job_py_files=glue_job_py_files,
+        source_system='s3',
+        target_system='s3',
+        partition_by_execution_date=True,
+        execution_timeout=execution_timeout,
+        capture_audit=True,
+        pool=glue_pool_name,
+        env=env,
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='odstomdm_service', layer='odstomdm',
+                                                     entity='service'
+                                                     ),
+        worker_type=worker_type,
+        number_of_workers=number_of_workers
+    )
 
     # Crawler task - run glue crawler
     crawler_task = GlueCrawlerOperator(
@@ -113,4 +248,11 @@ with DAG(
 
 # Recon workflow
 start_workflow >> glue_participant >> crawler_task >> end_workflow
+start_workflow >> glue_address >> crawler_task >> end_workflow
+start_workflow >> glue_contact >> crawler_task >> end_workflow
+start_workflow >> glue_employment >> crawler_task >> end_workflow
+start_workflow >> glue_product_policy >> crawler_task >> end_workflow
+start_workflow >> glue_role_product_policy >> crawler_task >> end_workflow
+start_workflow >> glue_role_service >> crawler_task >> end_workflow
+start_workflow >> glue_service >> crawler_task >> end_workflow
 
