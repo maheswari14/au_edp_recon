@@ -3,4 +3,3 @@ from ultracs.clientcontact clnt
 where trim(both(clnt.EmailAddress )) <> ''
 and lower(trim(clnt.EmailAddress)) is not null
 and op <> 'D'
---35750,0,NA
