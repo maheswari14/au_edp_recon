@@ -91,6 +91,7 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 [successfactors-residential]
 source_entity: ods:successfactors:employee
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/successfactors/address_residential_successfactors_employee_source.sql
+target_entity: mdm:instance:c_address_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/successfactors/address_residential_successfactors_address_instance_target.sql
 
 [ultracs-mail]
