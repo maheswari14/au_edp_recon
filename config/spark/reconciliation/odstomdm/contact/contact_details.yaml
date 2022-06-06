@@ -336,26 +336,3 @@ source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 target_entity: mdm:instance:c_contact_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/xplan/advisor_data/contact_workphone_advisordata_xplan_contact_instance_target.sql
 
-[_workphone]
-source_entity: ods:whics:clientcontact
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_workphone_whics_clientcontact_source.sql
-target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_workphone_whicscontact_instance_target.sql
-
-[whics_homephone]
-source_entity: ods:whics:clientcontact
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_homephone_whics_clientcontact_source.sql
-target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_homephone_whics_contact_instance_target.sql
-
-[whics_contactphone]
-source_entity: ods:whics:clientcontact
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_contactphone_whics_clientcontact_source.sql
-target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_contactphone_whics_contact_instance_target.sql
-
-[whics_email]
-source_entity: ods:whics:clientcontact
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_email_whics_clientcontact_source.sql
-target_entity: mdm:instance:c_contact_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/whics/contact_email_whics_contact_instance_target.sql
