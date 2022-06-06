@@ -1,0 +1,8 @@
+# ==========================================================================================================================
+# SQL location for reconciling all Successfactors source system tables between the Source and RAW layer
+# ==========================================================================================================================
+[successfactors-employee]
+source_entity: raw-zone:landing:ec:employee
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/successfactors/successfactors_employee_source.sql
+target_entity: raw-zone:raw:ec:employee
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/successfactors/successfactors_employee_target.sql
