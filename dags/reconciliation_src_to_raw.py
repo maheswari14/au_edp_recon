@@ -76,9 +76,9 @@ with DAG(
 
     # Run glue tasks
 
-    # source system: successfactors
-    glue_successfactors_all_entities = AwsGlueJobOperator(
-        task_id='glue_successfactors_all_entities',
+    # source system: ec
+    glue_ec_all_entities = AwsGlueJobOperator(
+        task_id='glue_ec_all_entities',
         job_name=glue_job_name,
         glue_script_location=glue_script_location,
         glue_job_py_files=glue_job_py_files,
@@ -89,8 +89,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_successfactors_all_entities', layer='sourcetoraw',
-                                                     entity='successfactors'
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ec_all_entities', layer='sourcetoraw',
+                                                     entity='ec'
                                                      ),
         worker_type=worker_type,
         number_of_workers=number_of_workers
@@ -283,7 +283,7 @@ with DAG(
     )
 
 # Recon tasks by source system
-#successfactors_tasks = [glue_successfactors_all_entities]
+#ec_tasks = [glue_ec_all_entities]
 #peoplepoint_tasks =  [glue_peoplepoint_all_entities]
 #ros_tasks = [glue_ros_all_entities]
 #principal_tasks = [glue_principal_all_entities]
@@ -295,7 +295,7 @@ with DAG(
 #procura_tasks = [glue_procura_all_entities]
 
 # Recon workflow
-start_workflow >> glue_successfactors_all_entities >> crawler_task >> end_workflow
+start_workflow >> glue_ec_all_entities >> crawler_task >> end_workflow
 start_workflow >> glue_peoplepoint_all_entities >> crawler_task >> end_workflow
 start_workflow >> glue_ros_all_entities >> crawler_task >> end_workflow
 start_workflow >> glue_principal_all_entities >> crawler_task >> end_workflow

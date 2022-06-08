@@ -3,7 +3,7 @@ default:
   class_name: Reconcile
   module_name: core.spark.reconciliation.reconcile
   layer: 'source_to_raw'
-  entity: successfactors
+  entity: ec
   source_format: jdbc
   source_dbconnection: ctrldb-{{arguments.env}}
   target_format: jdbc
@@ -13,7 +13,7 @@ default:
   reconciliation_type: 'source_key_count'
   source_partitioned_read: True
   override_default_failure_on_mismatch: True
-  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/successfactors/successfactors_details.yaml
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/ec/ec_details.yaml
   results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
 
 dev:
