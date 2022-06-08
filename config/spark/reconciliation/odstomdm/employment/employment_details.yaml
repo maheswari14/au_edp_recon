@@ -1,5 +1,5 @@
 [successfactors]
-source_entity: ods:successfactors:employee
+source_entity: ods:ec:employee
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/employment/successfactors/employment_successfactors_employee_source.sql
 target_entity: mdm:instance:c_employment_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/employment/successfactors/employment_successfactors_instance_target.sql
