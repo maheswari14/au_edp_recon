@@ -1,5 +1,5 @@
 [roleserviceinstancehistory]
-source_entity: mdm:role_service:c_role_service_i
+source_entity: mdm:instance:c_role_service_i
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/role_service/role_service_instance_history_source.sql
-target_entity: icdb:instance:role_service_history
+target_entity: icdb:instance:instance_role_service_history
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/role_service/role_service_instance_history_target.sql

@@ -1,5 +1,5 @@
 [roleproductpolicymaster]
-source_entity: mdm:role_product_policy:c_role_product_policy_au_masters
+source_entity: mdm:master:c_role_product_policy_au_masters
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/role_product_policy/role_product_policy_master_source.sql
-target_entity: icdb:master:role_product_policy
+target_entity: icdb:master:master_role_product_policy
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/role_product_policy/role_product_policy_master_target.sql

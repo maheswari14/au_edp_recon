@@ -1,5 +1,5 @@
 [productpolicyinstancehistory]
-source_entity: mdm:product_policy:c_product_policy_i
+source_entity: mdm:instance:c_product_policy_i
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/product_policy/product_policy_instance_history_source.sql
-target_entity: icdb:instance:product_policy_history
+target_entity: icdb:instance:instance_product_policy_history
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/product_policy/product_policy_instance_history_target.sql

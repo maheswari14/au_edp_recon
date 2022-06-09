@@ -1,5 +1,5 @@
 [addressinstance]
-source_entity: mdm:address:c_address_i
+source_entity: mdm:instance:c_address_i
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/address/address_instance_source.sql
-target_entity: icdb:instance:address
+target_entity: icdb:instance:instance_address
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/address/address_instance_target.sql

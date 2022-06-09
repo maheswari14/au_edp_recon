@@ -1,5 +1,5 @@
 [productpolicymaster]
-source_entity: mdm:product_policy:c_product_policy_au_masters
+source_entity: mdm:master:c_product_policy_au_masters
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/product_policy/product_policy_master_source.sql
-target_entity: icdb:master:product_policy
+target_entity: icdb:master:master_product_policy
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/product_policy/product_policy_master_target.sql

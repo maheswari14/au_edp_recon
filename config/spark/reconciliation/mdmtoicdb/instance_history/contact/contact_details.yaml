@@ -1,5 +1,5 @@
 [contactinstancehistory]
-source_entity: mdm:contact:c_contact_i
+source_entity: mdm:instance:c_contact_i
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/contact/contact_instance_history_source.sql
-target_entity: icdb:instance:contact_history
+target_entity: icdb:instance:instance_contact_history
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/contact/contact_instance_history_target.sql
