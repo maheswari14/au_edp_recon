@@ -1,5 +1,5 @@
 [roleservicemasterhistory]
-source_entity: mdm:role_service:c_role_service_au_masters
+source_entity: mdm:master:c_role_service_au_masters
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master_history/role_service/role_service_master_history_source.sql
-target_entity: icdb:master:role_service_history
+target_entity: icdb:master:master_role_service_history
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master_history/role_service/role_service_master_history_target.sql

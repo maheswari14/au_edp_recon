@@ -1,5 +1,5 @@
 [servicemaster]
-source_entity: mdm:servce:c_service_au_masters
+source_entity: mdm:master:c_service_au_masters
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/service/service_master_source.sql
-target_entity: icdb:master:service
+target_entity: icdb:master:master_service
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/service/service_master_target.sql

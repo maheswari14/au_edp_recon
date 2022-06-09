@@ -1,5 +1,5 @@
 [participantinstancehistory]
-source_entity: mdm:participant:c_participant_i
+source_entity: mdm:instance:c_participant_i
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/participant/participant_instance_history_source.sql
-target_entity: icdb:instance:participant_history
+target_entity: icdb:instance:instance_participant_history
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/participant/participant_instance_history_target.sql
