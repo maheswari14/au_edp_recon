@@ -297,11 +297,11 @@ with DAG(
 # Recon workflow
 start_workflow >> glue_ec_all_entities >> crawler_task >> end_workflow
 start_workflow >> glue_peoplepoint_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_ros_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_principal_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_onevue_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_sam_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_ros_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_principal_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_onevue_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_sam_all_entities >> crawler_task >> end_workflow
 start_workflow >> glue_ultracs_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_whics_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_xplan_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_procura_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_whics_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_xplan_all_entities >> crawler_task >> end_workflow
+#start_workflow >> glue_procura_all_entities >> crawler_task >> end_workflow
