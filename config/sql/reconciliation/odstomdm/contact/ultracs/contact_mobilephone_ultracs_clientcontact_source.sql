@@ -1,7 +1,7 @@
 select count(*)  as source_count, 0 as exception_count, 'NA' as comments 
 from ultracs.clientcontact clnt
-join ultracs.client cli
-on clnt.clientid = cli.clientid
+join ultracs.client cli on clnt.clientid = cli.clientid
+join mdm.c_participant_i par on par.source_id = cast(cli.clientid as text) and par.eng_system = 'Ultracs' and par.eng_active = 1
 where length(regexp_replace(clnt.phoneprivate,'[^0-9]+','','g')) =10 
 and substring((regexp_replace(clnt.phoneprivate,'[^0-9]+','','g')) ,1 ,2) in ('04','05')
 and clnt.phoneprivate is not null
