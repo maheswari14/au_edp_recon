@@ -1,0 +1,11 @@
+[participantinstancehistory]
+source_entity: mdm:instance:c_participant_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/participant/participant_instance_history_source.sql
+target_entity: icdb:instance:instance_participant_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/participant/participant_instance_history_target.sql
+
+[participantmasterhistory]
+source_entity: mdm:master:c_participant_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/participant/participant_master_history_source.sql
+target_entity: icdb:master:master_participant_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/participant/participant_master_history_target.sql
