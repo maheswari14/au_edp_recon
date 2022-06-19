@@ -1,0 +1,11 @@
+[roleproductpolicyinstancehistory]
+source_entity: mdm:instance:c_role_product_policy_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_product_policy/role_product_policy_instance_history_source.sql
+target_entity: icdb:instance:instance_role_product_policy_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_product_policy/role_product_policy_instance_history_target.sql
+
+[roleproductpolicymasterhistory]
+source_entity: mdm:master:c_role_product_policy_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_product_policy/role_product_policy_master_history_source.sql
+target_entity: icdb:master:master_role_product_policy_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_product_policy/role_product_policy_master_history_target.sql

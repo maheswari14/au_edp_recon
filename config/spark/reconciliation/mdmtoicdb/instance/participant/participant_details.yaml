@@ -1,5 +1,0 @@
-[participantinstance]
-source_entity: mdm:instance:c_participant_i
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/participant/participant_instance_source.sql
-target_entity: icdb:instance:instance_participant
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/participant/participant_instance_target.sql

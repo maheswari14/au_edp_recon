@@ -1,0 +1,11 @@
+[employmentinstance]
+source_entity: mdm:instance:c_employment_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/employment/employment_instance_source.sql
+target_entity: icdb:instance:instance_employment
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/employment/employment_instance_target.sql
+
+[employmentmaster]
+source_entity: mdm:master:c_employment_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/employment/employment_master_source.sql
+target_entity: icdb:master:master_employment
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/employment/employment_master_target.sql

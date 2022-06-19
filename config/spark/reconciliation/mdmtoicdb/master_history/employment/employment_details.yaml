@@ -1,5 +1,0 @@
-[employmentmasterhistory]
-source_entity: mdm:master:c_employment_au_masters
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master_history/employment/employment_master_history_source.sql
-target_entity: icdb:master:master_employment_history
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master_history/employment/employment_master_history_target.sql
