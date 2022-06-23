@@ -35,7 +35,6 @@ glue_pool_name = "glue_vpc_pool_subnetA"
 worker_type='Standard'
 number_of_workers=4
 execution_timeout = timedelta(minutes=180)  # 3 hours
-run_history = True
 
 # Crawler task specific
 s3_source_paths = ['s3://raw-zone-{env}/reconciliation'.format(env=env)]
@@ -228,162 +227,7 @@ with DAG(
                                                      ),
         worker_type=worker_type,
         number_of_workers=number_of_workers
-    )
- 
-    # history
-    if run_history:
-        # entity: participant_history
-        glue_participant_history = AwsGlueJobOperator(
-            task_id='glue_participant_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_participant_history', layer='mdmtoicdb',
-                                                         entity='participant_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: contact_history
-        glue_contact_history = AwsGlueJobOperator(
-            task_id='glue_contact_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_contact_history', layer='mdmtoicdb',
-                                                         entity='contact_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: address_history
-        glue_address_history = AwsGlueJobOperator(
-            task_id='glue_address_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_address_history', layer='mdmtoicdb',
-                                                         entity='address_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: product_policy_history
-        glue_product_policy_history = AwsGlueJobOperator(
-            task_id='glue_product_policy_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_product_policy_history', layer='mdmtoicdb',
-                                                         entity='product_policy_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: role_product_policy_history
-        glue_role_product_policy_history = AwsGlueJobOperator(
-            task_id='glue_role_product_policy_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_role_product_policy_history', layer='mdmtoicdb',
-                                                         entity='role_product_policy_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: service_history
-        glue_service_history = AwsGlueJobOperator(
-            task_id='glue_service_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_service_history', layer='mdmtoicdb',
-                                                         entity='service_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: role_service_history
-        glue_role_service_history = AwsGlueJobOperator(
-            task_id='glue_role_service_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_role_service_history', layer='mdmtoicdb',
-                                                         entity='role_service_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
-        # entity: employment_history
-        glue_employment_history = AwsGlueJobOperator(
-            task_id='glue_employment_history',
-            job_name=glue_job_name,
-            glue_script_location=glue_script_location,
-            glue_job_py_files=glue_job_py_files,
-            source_system='s3',
-            target_system='s3',
-            partition_by_execution_date=True,
-            execution_timeout=execution_timeout,
-            capture_audit=True,
-            pool=glue_pool_name,
-            env=env,
-            glue_job_arguments=glue_job_arguments.format(env=env, appname='mdmtoicdb_employment_history', layer='mdmtoicdb',
-                                                         entity='employment_history'
-                                                         ),
-            worker_type=worker_type,
-            number_of_workers=number_of_workers
-        )
+    )  
 
     # Crawler task - run glue crawler
     crawler_task = GlueCrawlerOperator(
@@ -403,12 +247,6 @@ with DAG(
 # Group recon tasks
 mdmtoicdb_tasks = [glue_participant, glue_contact, glue_address, glue_product_policy,
                   glue_role_product_policy, glue_service, glue_role_service, glue_employment]
-if run_history:
-    mdmtoicdb_history_tasks = [glue_participant_history, glue_contact_history, glue_address_history, glue_product_policy_history,
-                              glue_role_product_policy_history, glue_service_history, glue_role_service_history, glue_employment_history]
-
 
 start_workflow >> mdmtoicdb_tasks >> crawler_task
-if run_history:
-    start_workflow >> mdmtoicdb_history_tasks >> crawler_task
 crawler_task >> end_workflow
