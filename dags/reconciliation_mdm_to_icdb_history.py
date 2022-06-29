@@ -210,7 +210,7 @@ with DAG(
         number_of_workers=number_of_workers
     )
     # entity: employment_history
-        glue_employment_history = AwsGlueJobOperator(
+    glue_employment_history = AwsGlueJobOperator(
         task_id='glue_employment_history',
         job_name=glue_job_name,
         glue_script_location=glue_script_location,
