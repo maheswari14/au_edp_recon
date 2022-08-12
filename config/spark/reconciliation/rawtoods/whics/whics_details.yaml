@@ -26,6 +26,7 @@ target_entity: ods:whics:tw208
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw208_target.sql
 #
 [whics-tw285]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw285
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw285_source.sql
 target_entity: ods:whics:tw285
