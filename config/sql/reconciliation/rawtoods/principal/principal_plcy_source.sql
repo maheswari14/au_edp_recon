@@ -1,4 +1,4 @@
-select (f.inserted_count+f.updated_count+f.deleted_count) as source_count, f.exception_count ,'NA' as comments
+select (f.inserted_count+f.updated_count+f.deleted_count) as source_count, f.exception_count ,'Known data issue:policy 3444016 and 5156617 have duplicate policy_id and endl.' as comments
 from controldb.workflow_execution B
 join controldb.workflow_task_execution C
 on B.workflow_execution_id=C.workflow_execution_id
