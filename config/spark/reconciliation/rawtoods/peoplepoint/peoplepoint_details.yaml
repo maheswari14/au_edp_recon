@@ -2,61 +2,62 @@
 # SQL location for reconciling PeoplePoint source system tables between the RAW and ODS layer
 # ==========================================================================================================================
 [peoplepoint-custtable]
+source_format: gluedb
 source_entity: raw-zone:raw:peoplepoint:custtable
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_custtable_source.sql
 target_entity: ods:peoplepoint:custtable
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_custtable_target.sql
-#
-#[peoplepoint-address]
-#source_entity: raw-zone:raw:peoplepoint:address
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_address_source.sql
-#target_entity: ods:peoplepoint:address
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_address_target.sql
-#
-#[peoplepoint-ecl_acmfacilitytype]
-#source_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytype
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytype_source.sql
-#target_entity: ods:peoplepoint:ecl_acmfacilitytype
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytype_target.sql
-#
-#[peoplepoint-pptrmrvdirpersonpartydetail]
-#source_entity: raw-zone:raw:peoplepoint:pptrmrvdirpersonpartydetail
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_source.sql
-#target_entity: ods:peoplepoint:pptrmrvdirpersonpartydetail
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_target.sql
-#
-#[peoplepoint-dirpartyaddressrelationship]
-#source_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationship
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationship_source.sql
-#target_entity: ods:peoplepoint:dirpartyaddressrelationship
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationship_target.sql
-#
-#[peoplepoint-addresscountryregion]
-#source_entity: raw-zone:raw:peoplepoint:addresscountryregion
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_addresscountryregion_source.sql
-#target_entity: ods:peoplepoint:addresscountryregion
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_addresscountryregion_target.sql
-#
-#[peoplepoint-dirpartyaddressrelationshi1066]
-#source_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationshi1066
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationshi1066_source.sql
-#target_entity: ods:peoplepoint:dirpartyaddressrelationshi1066
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationshi1066_target.sql
-#
-#[peoplepoint-ecl_acmaccommodationhistory]
-#source_entity: raw-zone:raw:peoplepoint:ecl_acmaccommodationhistory
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_source.sql
-#target_entity: ods:peoplepoint:ecl_acmaccommodationhistory
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_target.sql
-#
-#[peoplepoint-ecl_acmresidenttype]
-#source_entity: raw-zone:raw:peoplepoint:ecl_acmresidenttype
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmresidenttype_source.sql
-#target_entity: ods:peoplepoint:ecl_acmresidenttype
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmresidenttype_target.sql
-#
-#[peoplepoint-ecl_acmfacilitytable]
-#source_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytable
-#source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_source.sql
-#target_entity: ods:peoplepoint:ecl_acmfacilitytable
-#target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_target.sql
+
+[peoplepoint-address]
+source_entity: raw-zone:raw:peoplepoint:address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_address_source.sql
+target_entity: ods:peoplepoint:address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_address_target.sql
+
+[peoplepoint-ecl_acmfacilitytype]
+source_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytype
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytype_source.sql
+target_entity: ods:peoplepoint:ecl_acmfacilitytype
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytype_target.sql
+
+[peoplepoint-pptrmrvdirpersonpartydetail]
+source_entity: raw-zone:raw:peoplepoint:pptrmrvdirpersonpartydetail
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_source.sql
+target_entity: ods:peoplepoint:pptrmrvdirpersonpartydetail
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_pptrmrvdirpersonpartydetail_target.sql
+
+[peoplepoint-dirpartyaddressrelationship]
+source_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationship
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationship_source.sql
+target_entity: ods:peoplepoint:dirpartyaddressrelationship
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationship_target.sql
+
+[peoplepoint-addresscountryregion]
+source_entity: raw-zone:raw:peoplepoint:addresscountryregion
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_addresscountryregion_source.sql
+target_entity: ods:peoplepoint:addresscountryregion
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_addresscountryregion_target.sql
+
+[peoplepoint-dirpartyaddressrelationshi1066]
+source_entity: raw-zone:raw:peoplepoint:dirpartyaddressrelationshi1066
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationshi1066_source.sql
+target_entity: ods:peoplepoint:dirpartyaddressrelationshi1066
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_dirpartyaddressrelationshi1066_target.sql
+
+[peoplepoint-ecl_acmaccommodationhistory]
+source_entity: raw-zone:raw:peoplepoint:ecl_acmaccommodationhistory
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_source.sql
+target_entity: ods:peoplepoint:ecl_acmaccommodationhistory
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmaccommodationhistory_target.sql
+
+[peoplepoint-ecl_acmresidenttype]
+source_entity: raw-zone:raw:peoplepoint:ecl_acmresidenttype
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmresidenttype_source.sql
+target_entity: ods:peoplepoint:ecl_acmresidenttype
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmresidenttype_target.sql
+
+[peoplepoint-ecl_acmfacilitytable]
+source_entity: raw-zone:raw:peoplepoint:ecl_acmfacilitytable
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_source.sql
+target_entity: ods:peoplepoint:ecl_acmfacilitytable
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/peoplepoint/peoplepoint_ecl_acmfacilitytable_target.sql

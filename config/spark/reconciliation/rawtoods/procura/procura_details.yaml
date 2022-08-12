@@ -2,6 +2,7 @@
 # SQL location for reconciling Procura source system tables between the RAW and ODS layer
 # ==========================================================================================================================
 [procura-clients]
+source_format: gluedb
 source_entity: raw-zone:raw:procura:clients
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/procura/procura_clients_source.sql
 target_entity: ods:procura:clients

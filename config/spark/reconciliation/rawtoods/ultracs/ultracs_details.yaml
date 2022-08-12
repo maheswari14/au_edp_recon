@@ -14,6 +14,7 @@ target_entity: ods:ultracs:tranaccount
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_tranaccount_target.sql
 #
 [ultracs-client]
+source_format: gluedb
 source_entity: raw-zone:raw:ultracs:client
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_client_source.sql
 target_entity: ods:ultracs:client
