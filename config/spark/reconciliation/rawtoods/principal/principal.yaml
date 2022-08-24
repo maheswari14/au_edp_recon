@@ -26,7 +26,7 @@ tst:
   jinjamapper:
     override_target_db: tst_ods_db
     principal_workflow_name: principal_src_to_mdm
-    principal_source_object_name: s3://raw-zone-tst/landing/principal
+    principal_source_object_name: s3://raw-zone-prd/landing/principal
 stg:
   jinjamapper:
     override_target_db: ods_db

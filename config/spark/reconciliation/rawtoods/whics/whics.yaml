@@ -26,7 +26,7 @@ tst:
   jinjamapper:
     override_target_db: tst_ods_db
     whics_workflow_name: whics_src_to_mdm
-    whics_source_object_name: s3://raw-zone-tst/landing/whics/whics
+    whics_source_object_name: s3://raw-zone-prd/landing/whics/whics
 stg:
   jinjamapper:
     override_target_db: ods_db
