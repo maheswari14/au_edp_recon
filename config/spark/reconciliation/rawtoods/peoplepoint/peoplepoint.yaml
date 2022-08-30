@@ -21,19 +21,19 @@ dev:
   jinjamapper:
     override_target_db: dev_ods_db       
     peoplepoint_workflow_name: peoplepoint_src_to_mdm
-    peoplepoint_source_object_name: s3://raw-zone-dev/landing/peoplepoint/dbo
+    source_object_env: dev
 tst:
   jinjamapper:
     override_target_db: tst_ods_db
     peoplepoint_workflow_name: peoplepoint_src_to_mdm
-    peoplepoint_source_object_name: s3://raw-zone-prd/landing/peoplepoint/dbo
+    source_object_env: prd
 stg:
   jinjamapper:
     override_target_db: ods_db
     peoplepoint_workflow_name: peoplepoint_src_to_mdm
-    peoplepoint_source_object_name: s3://raw-zone-stg/landing/peoplepoint/dbo
+    source_object_env: stg
 prd:
   jinjamapper:
     override_target_db: ods_db
     peoplepoint_workflow_name: peoplepoint_src_to_mdm
-    peoplepoint_source_object_name: s3://raw-zone-prd/landing/peoplepoint/dbo
+    source_object_env: prd
