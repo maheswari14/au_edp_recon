@@ -23,7 +23,12 @@ audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
 env = os.environ["AIRFLOW__CUSTOM__ENVIRONMENT"]
 
 dag_name = 'reconciliation_raw_to_ods'
-
+############################################################################################################
+# This dag can be run backdated using a run configuration from airflow                                     #
+# # Default is current date                                                                                #
+# # To run back dated below configuration needs to be passed in airflow - Trigger DAG w/Config             #
+# {"workflow_execution_dt" : "2022-01-09T07:10:00"}                                                        #
+# ##########################################################################################################
 # Glue specific settings
 glue_script_location = 's3://aug-edp-datapipeline-{env}/job/spark_run.py'.format(env=env)
 glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=env)
