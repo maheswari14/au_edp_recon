@@ -1,5 +1,0 @@
-[contactmaster]
-source_entity: mdm:contact:c_contact_au_masters
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/contact/contact_master_source.sql
-target_entity: icdb:master:contact
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/contact/contact_master_target.sql

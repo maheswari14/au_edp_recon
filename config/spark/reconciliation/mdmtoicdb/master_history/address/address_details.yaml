@@ -1,5 +1,0 @@
-[addressmasterhistory]
-source_entity: mdm:address:c_address_au_masters
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master_history/address/address_master_history_source.sql
-target_entity: icdb:master:address_history
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master_history/address/address_master_history_target.sql
