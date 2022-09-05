@@ -1,0 +1,11 @@
+[roleserviceinstance]
+source_entity: mdm:instance:c_role_service_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_service/role_service_instance_source.sql
+target_entity: icdb:instance:instance_role_service
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_service/role_service_instance_target.sql
+
+[roleservicemaster]
+source_entity: mdm:master:c_role_service_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_service/role_service_master_source.sql
+target_entity: icdb:master:master_role_service
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/role_service/role_service_master_target.sql

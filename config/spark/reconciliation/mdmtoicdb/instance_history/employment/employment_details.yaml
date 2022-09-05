@@ -1,5 +1,0 @@
-[employmentinstancehistory]
-source_entity: mdm:employment:c_employment_i
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/employment/employment_instance_history_source.sql
-target_entity: icdb:instance:employment_history
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance_history/employment/employment_instance_history_target.sql

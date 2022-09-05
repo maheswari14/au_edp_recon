@@ -1,0 +1,11 @@
+[contactinstancehistory]
+source_entity: mdm:instance:c_contact_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/contact_history/contact_instance_history_source.sql
+target_entity: icdb:instance:instance_contact_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/contact_history/contact_instance_history_target.sql
+
+[contactmasterhistory]
+source_entity: mdm:master:c_contact_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/contact_history/contact_master_history_source.sql
+target_entity: icdb:master:master_contact_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/contact_history/contact_master_history_target.sql

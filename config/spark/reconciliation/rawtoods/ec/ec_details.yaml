@@ -1,0 +1,8 @@
+# ==========================================================================================================================
+# SQL location for reconciling Employee Central source system tables between the RAW and ODS layer
+# ==========================================================================================================================
+[ec-employee]
+source_entity: raw-zone:raw:ec:employee
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ec/ec_employee_source.sql
+target_entity: ods:ec:employee
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ec/ec_employee_target.sql

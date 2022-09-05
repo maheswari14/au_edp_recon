@@ -1,0 +1,36 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'mdm_to_icdb'
+  entity: role_service
+  source_format: jdbc
+  source_dbconnection: ataccama-{{arguments.env}}
+  source_db: ataccama-db
+  target_format: jdbc
+  target_dbconnection: icdb-{{arguments.env}}
+  target_db: icdb_{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/mdmtoicdb/role_service/role_service_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    override_source_db: dev_mdm_db
+    override_target_db: icdb_dev
+tst:
+  jinjamapper:
+    override_source_db: tst_mdm_db
+    override_target_db: icdb_tst_mdm
+stg:
+  jinjamapper:
+    override_source_db: mdm_db
+    override_target_db: icdb_stg
+prd:
+  jinjamapper:
+    override_source_db: mdm_db
+    override_target_db: icdb_prd

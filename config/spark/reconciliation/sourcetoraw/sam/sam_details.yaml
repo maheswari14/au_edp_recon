@@ -1,0 +1,26 @@
+# ==========================================================================================================================
+# SQL location for reconciling SAM source system tables between the SOURCE and RAW layer
+# ==========================================================================================================================
+[sam-covered]
+source_entity: raw-zone:landing:sam:covered
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_covered_source.sql
+target_entity: raw-zone:raw:sam:covered
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_covered_target.sql
+#
+[sam-persons]
+source_entity: raw-zone:landing:sam:persons
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_persons_source.sql
+target_entity: raw-zone:raw:sam:persons
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_persons_target.sql
+#
+[sam-policy]
+source_entity: raw-zone:landing:sam:policy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_policy_source.sql
+target_entity: raw-zone:raw:sam:policy
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_policy_target.sql
+#
+[sam-owned]
+source_entity: raw-zone:landing:sam:owned
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_owned_source.sql
+target_entity: raw-zone:raw:sam:owned
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/sam/sam_owned_target.sql

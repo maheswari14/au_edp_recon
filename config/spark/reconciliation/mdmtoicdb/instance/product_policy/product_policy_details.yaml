@@ -1,5 +1,0 @@
-[productpolicyinstance]
-source_entity: mdm:product_policy:c_product_policy_i
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/product_policy/product_policy_instance_source.sql
-target_entity: icdb:instance:product_policy
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/instance/product_policy/product_policy_instance_target.sql

@@ -10,22 +10,31 @@ default:
   target_format: jdbc
   target_dbconnection: ataccama-{{arguments.env}}
   target_db: ataccama-db
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
   entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/odstomdm/address/address_details.yaml
   results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
 
 dev:
   jinjamapper:
-    override_source_db: dev_ods_db
+    #override_source_db: dev_ods_db
+    override_source_db: dev_mdm_db
     override_target_db: dev_mdm_db
 tst:
   jinjamapper:
-    override_source_db: tst_ods_db
+    #override_source_db: tst_ods_db
+    override_source_db: tst_mdm_db
     override_target_db: tst_mdm_db
 stg:
   jinjamapper:
-    override_source_db: ods_db
+    #override_source_db: ods_db
+    override_source_db: mdm_db
     override_target_db: mdm_db
 prd:
   jinjamapper:
-    override_source_db: ods_db
+    #override_source_db: ods_db
+    override_source_db: mdm_db
     override_target_db: mdm_db

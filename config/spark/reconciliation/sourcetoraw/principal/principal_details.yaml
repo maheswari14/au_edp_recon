@@ -1,0 +1,44 @@
+# ==========================================================================================================================
+# SQL location for reconciling Principal source system tables between the Source and RAW layer
+# ==========================================================================================================================
+[principal-diary]
+source_entity: raw-zone:landing:principal:diary
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_diary_source.sql
+target_entity: raw-zone:raw:principal:diary
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_diary_target.sql
+#
+[principal-pepl]
+source_entity: raw-zone:landing:principal:pepl
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_pepl_source.sql
+target_entity: raw-zone:raw:principal:pepl
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_pepl_target.sql
+#
+[principal-plcy]
+source_entity: raw-zone:landing:principal:plcy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_plcy_source.sql
+target_entity: raw-zone:raw:principal:plcy
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_plcy_target.sql
+#
+[principal-ownr]
+source_entity: raw-zone:landing:principal:ownr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_ownr_source.sql
+target_entity: raw-zone:raw:principal:ownr
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_ownr_target.sql
+#
+[principal-cagt]
+source_entity: raw-zone:landing:principal:cagt
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_cagt_source.sql
+target_entity: raw-zone:raw:principal:cagt
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_cagt_target.sql
+#
+[principal-agnt]
+source_entity: raw-zone:landing:principal:agnt
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_agnt_source.sql
+target_entity: raw-zone:raw:principal:agnt
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_agnt_target.sql
+#
+[principal-cntl]
+source_entity: raw-zone:landing:principal:cntl
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_cntl_source.sql
+target_entity: raw-zone:raw:principal:cntl
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/principal/principal_cntl_target.sql

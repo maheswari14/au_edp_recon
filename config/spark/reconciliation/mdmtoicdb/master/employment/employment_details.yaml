@@ -1,5 +1,0 @@
-[employmentmaster]
-source_entity: mdm:employment:c_employment_au_masters
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/employment/employment_master_source.sql
-target_entity: icdb:master:employment
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/master/employment/employment_master_target.sql

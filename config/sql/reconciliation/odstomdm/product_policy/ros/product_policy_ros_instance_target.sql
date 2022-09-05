@@ -1,2 +1,0 @@
-select count(*) as target_count
-from mdm.c_product_policy_i where eng_system = 'ROS' 
