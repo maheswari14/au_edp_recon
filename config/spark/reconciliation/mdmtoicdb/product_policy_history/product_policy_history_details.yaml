@@ -1,0 +1,11 @@
+[productpolicyinstancehistory]
+source_entity: mdm:instance:c_product_policy_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/product_policy_history/product_policy_instance_history_source.sql
+target_entity: icdb:instance:instance_product_policy_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/product_policy_history/product_policy_instance_history_target.sql
+
+[productpolicymasterhistory]
+source_entity: mdm:master:c_product_policy_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/product_policy_history/product_policy_master_history_source.sql
+target_entity: icdb:master:master_product_policy_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/product_policy_history/product_policy_master_history_target.sql

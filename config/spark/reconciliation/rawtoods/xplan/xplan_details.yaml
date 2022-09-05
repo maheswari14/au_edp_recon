@@ -1,0 +1,50 @@
+# ==========================================================================================================================
+# SQL location for reconciling Xplan source system tables between the RAW and ODS layer
+# ==========================================================================================================================
+[xplan-adviser_contact]
+source_entity: raw-zone:raw:xplan:adviser_contact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_contact_source.sql
+target_entity: ods:xplan:adviser_contact
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_contact_target.sql
+#
+[xplan-adviser_address]
+source_entity: raw-zone:raw:xplan:adviser_address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_address_source.sql
+target_entity: ods:xplan:adviser_address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_address_target.sql
+#
+[xplan-client_contact]
+source_entity: raw-zone:raw:xplan:client_contact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_contact_source.sql
+target_entity: ods:xplan:client_contact
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_contact_target.sql
+#
+[xplan-client_address]
+source_entity: raw-zone:raw:xplan:client_address
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_address_source.sql
+target_entity: ods:xplan:client_address
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_address_target.sql
+#
+[xplan-commpay]
+source_entity: raw-zone:raw:xplan:commpay
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_commpay_source.sql
+target_entity: ods:xplan:commpay
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_commpay_target.sql
+#
+[xplan-adviser_data]
+source_entity: raw-zone:raw:xplan:adviser_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_data_source.sql
+target_entity: ods:xplan:adviser_data
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_adviser_data_target.sql
+#
+[xplan-client_adviser]
+source_entity: raw-zone:raw:xplan:client_adviser
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_adviser_source.sql
+target_entity: ods:xplan:client_adviser
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_adviser_target.sql
+#
+[xplan-client_data]
+source_entity: raw-zone:raw:xplan:client_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_data_source.sql
+target_entity: ods:xplan:client_data
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/xplan/xplan_client_data_target.sql

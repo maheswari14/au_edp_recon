@@ -1,0 +1,39 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'raw_to_ods'
+  entity: sam
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ataccama-{{arguments.env}}
+  target_db: ataccama-db
+  export_detail_reconciliation: True
+  display_diff_sample: true
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/rawtoods/sam/sam_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    override_target_db: dev_ods_db       
+    sam_workflow_name: sam_src_to_mdm
+    source_object_env: dev
+tst:
+  jinjamapper:
+    override_target_db: tst_ods_db
+    sam_workflow_name: sam_src_to_mdm
+    source_object_env: prd
+stg:
+  jinjamapper:
+    override_target_db: ods_db
+    sam_workflow_name: sam_src_to_mdm
+    source_object_env: stg
+prd:
+  jinjamapper:
+    override_target_db: ods_db
+    sam_workflow_name: sam_src_to_mdm
+    source_object_env: prd

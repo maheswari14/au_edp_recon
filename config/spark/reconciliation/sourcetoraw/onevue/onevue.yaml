@@ -1,0 +1,39 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: onevue
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  target_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/onevue/onevue_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    onevue_workflow_name: onevue_src_to_mdm
+    onevue_source_object_name: OneVue.dbo
+    onevue_target_object_name: s3://raw-zone-dev/raw/onevue/dbo
+tst:
+  jinjamapper:
+    onevue_workflow_name: onevue_src_to_mdm
+    onevue_source_object_name: OneVue.dbo
+    onevue_target_object_name: s3://raw-zone-tst/raw/onevue/dbo
+stg:
+  jinjamapper:
+    onevue_workflow_name: onevue_src_to_mdm
+    onevue_source_object_name: OneVue.dbo
+    onevue_target_object_name: s3://raw-zone-stg/raw/onevue/dbo
+prd:
+  jinjamapper:
+    onevue_workflow_name: onevue_src_to_mdm
+    onevue_source_object_name: OneVue.dbo
+    onevue_target_object_name: s3://raw-zone-prd/raw/onevue/dbo

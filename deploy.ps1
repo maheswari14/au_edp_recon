@@ -43,3 +43,4 @@ $mwaakms = switch ( $env )
 
 "Deploying to Managed Airflow"
 aws s3 cp $script_location\$airflow_dir\mwaadags\ s3://$mwaatargetbucket/dags/ --recursive --sse aws:kms --sse-kms-key-id $mwaakms
+"Reconciliation Deployment complete..."

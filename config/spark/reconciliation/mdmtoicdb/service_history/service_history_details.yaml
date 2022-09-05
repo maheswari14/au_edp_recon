@@ -1,0 +1,11 @@
+[serviceinstancehistory]
+source_entity: mdm:instance:c_service_i
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/service_history/service_instance_history_source.sql
+target_entity: icdb:instance:instance_service_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/service_history/service_instance_history_target.sql
+
+[servicemasterhistory]
+source_entity: mdm:master:c_service_au_masters
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/service_history/service_master_history_source.sql
+target_entity: icdb:master:master_service_history
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/mdmtoicdb/service_history/service_master_history_target.sql

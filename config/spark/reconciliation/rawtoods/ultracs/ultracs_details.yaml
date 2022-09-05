@@ -1,0 +1,33 @@
+# ==========================================================================================================================
+# SQL location for reconciling Ultracs source system tables between the RAW and ODS layer
+# ==========================================================================================================================
+[ultracs-accountrel]
+source_entity: raw-zone:raw:ultracs:accountrel
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_accountrel_source.sql
+target_entity: ods:ultracs:accountrel
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_accountrel_target.sql
+#
+[ultracs-tranaccount]
+source_entity: raw-zone:raw:ultracs:tranaccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_tranaccount_source.sql
+target_entity: ods:ultracs:tranaccount
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_tranaccount_target.sql
+#
+[ultracs-client]
+source_format: gluedb
+source_entity: raw-zone:raw:ultracs:client
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_client_source.sql
+target_entity: ods:ultracs:client
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_client_target.sql
+#
+[ultracs-account]
+source_entity: raw-zone:raw:ultracs:account
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_account_source.sql
+target_entity: ods:ultracs:account
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_account_target.sql
+#
+[ultracs-clientcontact]
+source_entity: raw-zone:raw:ultracs:clientcontact
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_clientcontact_source.sql
+target_entity: ods:ultracs:clientcontact
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/ultracs/ultracs_clientcontact_target.sql
