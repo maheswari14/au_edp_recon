@@ -12,3 +12,8 @@ where workflow_name='whics_src_to_mdm'
 and task_name like '%glue_tw202_cdc'
 and source_object_name ='s3://raw-zone-{{params.source_object_env}}/landing/whics/whics/tw202/{{date_partition}}'
 and f.extracted_count <> 0
+
+
+--select count(*) as source_count, 0 as exception_count ,'NA' as comments
+--from raw_zone_{{arguments.env}}_whics.raw_whics_whics_tw202
+--where customer is not null
