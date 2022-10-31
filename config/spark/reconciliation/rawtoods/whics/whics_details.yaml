@@ -1,7 +1,9 @@
 # ==========================================================================================================================
 # SQL location for reconciling WHICS source system tables between the RAW and ODS layer
 # ==========================================================================================================================
+#
 [whics-tw303]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw303
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw303_source.sql
 target_entity: ods:whics:tw303
@@ -9,6 +11,7 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 blacklist_customer: True
 #
 [whics-tw304]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw304
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw304_source.sql
 target_entity: ods:whics:tw304
@@ -16,6 +19,7 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 blacklist_customer: True
 #
 [whics-tw202]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw202
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202_source.sql
 target_entity: ods:whics:tw202
@@ -23,6 +27,7 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 blacklist_customer: True
 #
 [whics-tw208]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw208
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw208_source.sql
 target_entity: ods:whics:tw208
@@ -44,6 +49,7 @@ target_entity: ods:whics:tw241
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw241_target.sql
 #
 [whics-tw301]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw301
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw301_source.sql
 target_entity: ods:whics:tw301
@@ -51,6 +57,7 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 blacklist_customer: True
 #
 [whics-tw201]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw201
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw201_source.sql
 target_entity: ods:whics:tw201
@@ -58,12 +65,15 @@ target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 blacklist_customer: True
 #
 [whics-tw202d]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw202d
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202d_source.sql
 target_entity: ods:whics:tw202d
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw202d_target.sql
+blacklist_customer: True
 #
 [whics-tw207]
+source_format: gluedb
 source_entity: raw-zone:raw:whics:tw207
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/whics/whics_tw207_source.sql
 target_entity: ods:whics:tw207
