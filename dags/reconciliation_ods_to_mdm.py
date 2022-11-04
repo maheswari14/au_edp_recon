@@ -13,10 +13,10 @@ from operators.s3move_files_to_date_partition import S3MoveFilesToDateOperator
 from operators.gluejob_operator import AwsGlueJobOperator
 from operators.start_workflow_operator import StartWorkflowOperator
 # Custom operators for start/end workflow
-from airflow.sensors.s3_key_sensor import S3KeySensor
 from airflow.utils.dates import days_ago
 from common.notification import send_failure_notification
 from operators.dependency_operator import DependencyOperator
+from airflow.sensors.external_task import ExternalTaskSensor
 
 # Environment specific settings
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
@@ -66,8 +66,8 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of the ods to mdm layer'.format(env=env.upper()),
-        # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
-        schedule_interval=None,
+        schedule_interval='30 00 * * *',  # setting up 12:30 AM UTC
+        # schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
 
@@ -75,7 +75,14 @@ with DAG(
     start_workflow = StartWorkflowOperator(
         task_id='StartWorkflow'
     )
-
+    # Wait - dependency on icdb load (09 dags)
+    wait_recon_raw_to_ods = ExternalTaskSensor(
+        task_id="WaitReconRawtoODS",
+        external_dag_id="reconciliation_raw_to_ods",
+        external_task_id=None,
+        execution_delta=timedelta(hours=0, minutes=15),
+        check_existence=True
+    )
     # Run glue tasks
 
     # entity: participant
@@ -245,13 +252,14 @@ with DAG(
     end_workflow = EndWorkflowOperator(
         task_id='EndWorkflow'
     )
+set_wait_tasks = [wait_recon_raw_to_ods]
 
 # Recon workflow
-start_workflow >> glue_participant >> crawler_task >> end_workflow
-start_workflow >> glue_address >> crawler_task >> end_workflow
-start_workflow >> glue_contact >> crawler_task >> end_workflow
-start_workflow >> glue_employment >> crawler_task >> end_workflow
-start_workflow >> glue_product_policy >> crawler_task >> end_workflow
-start_workflow >> glue_role_product_policy >> crawler_task >> end_workflow
-start_workflow >> glue_role_service >> crawler_task >> end_workflow
-start_workflow >> glue_service >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_participant >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_address >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_contact >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_employment >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_product_policy >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_role_product_policy >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_role_service >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_service >> crawler_task >> end_workflow

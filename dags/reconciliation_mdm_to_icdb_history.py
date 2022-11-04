@@ -13,10 +13,10 @@ from operators.s3move_files_to_date_partition import S3MoveFilesToDateOperator
 from operators.gluejob_operator import AwsGlueJobOperator
 from operators.start_workflow_operator import StartWorkflowOperator
 # Custom operators for start/end workflow
-from airflow.sensors.s3_key_sensor import S3KeySensor
 from airflow.utils.dates import days_ago
 from common.notification import send_failure_notification
 from operators.dependency_operator import DependencyOperator
+from airflow.sensors.external_task import ExternalTaskSensor
 
 # Environment specific settings
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
@@ -65,13 +65,21 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of history entities of the mdm to icdb layer'.format(env=env.upper()),
-        # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
-        schedule_interval=None,
+        schedule_interval='45 0 * * *',  # setting up 12:45 AM UTC
+        # schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
     # Start workflow task
     start_workflow = StartWorkflowOperator(
         task_id='StartWorkflow'
+    )
+    # Wait - dependency on icdb load (09 dags)
+    wait_recon_ods_to_mdm = ExternalTaskSensor(
+        task_id="WaitReconODStoMdm",
+        external_dag_id="reconciliation_ods_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=0, minutes=15),
+        check_existence=True
     )
 
     # Run glue tasks
@@ -244,10 +252,12 @@ with DAG(
         task_id='EndWorkflow'
     )
 
+set_wait_tasks = [wait_recon_ods_to_mdm]
+
 # Group recon tasks
 mdmtoicdb_history_tasks = [glue_participant_history, glue_contact_history, glue_address_history, glue_product_policy_history,
                           glue_role_product_policy_history, glue_service_history, glue_role_service_history, glue_employment_history]
 
-start_workflow >> mdmtoicdb_history_tasks >> crawler_task
+set_wait_tasks >> start_workflow >> mdmtoicdb_history_tasks >> crawler_task
 
 crawler_task >> end_workflow
