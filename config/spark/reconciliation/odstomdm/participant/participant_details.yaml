@@ -1,0 +1,71 @@
+[onevue]
+source_entity: ods:onevue:tblcustomer
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/onevue/participant_onevue_tblcustomer_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/onevue/participant_onevue_participant_instance_target.sql
+
+[peoplepoint]
+source_entity: ods:peoplepoint:custtable
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/peoplepoint/participant_peoplepoint_custtable_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/peoplepoint/participant_peoplepoint_participant_instance_target.sql
+
+[principal_agent]
+source_entity: ods:principal_agent:agnt
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/principal_agent/participant_principal_agent_agnt_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/principal_agent/participant_principal_agent_participant_instance_target.sql
+
+[principal]
+source_entity: ods:principal:pepl
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/principal/participant_principal_pepl_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/principal/participant_principal_participant_instance_target.sql
+
+[procura]
+source_entity: ods:procura:clients
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/procura/participant_procura_clients_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/procura/participant_procura_participant_instance_target.sql
+
+[ros]
+source_entity: ods:ros:person
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/ros/participant_ros_person_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/ros/participant_ros_participant_instance_target.sql
+
+[sam]
+source_entity: ods:sam:persons
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/sam/participant_sam_persons_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/sam/participant_sam_participant_instance_target.sql
+
+[successfactors]
+source_entity: ods:successfactors:employee
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/successfactors/participant_successfactors_employee_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/successfactors/participant_successfactors_participant_instance_target.sql
+
+[ultracs]
+source_entity: ods:ultracs:client
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/ultracs/participant_ultracs_client_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/ultracs/participant_ultracs_participant_instance_target.sql
+
+[whics]
+source_entity: ods:whics:tw202
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/whics/participant_whics_tw202_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/whics/participant_whics_participant_instance_target.sql
+
+[xplan-adviser_data]
+source_entity: ods:xplan:adviser_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_adviser_data_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_participant_instance_adviser_data_target.sql
+
+[xplan-client_data]
+source_entity: ods:xplan:client_data
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_client_data_source.sql
+target_entity: mdm:instance:c_participant_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_participant_instance_client_data_target.sql
