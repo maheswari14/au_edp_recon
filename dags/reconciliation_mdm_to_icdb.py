@@ -13,10 +13,10 @@ from operators.s3move_files_to_date_partition import S3MoveFilesToDateOperator
 from operators.gluejob_operator import AwsGlueJobOperator
 from operators.start_workflow_operator import StartWorkflowOperator
 # Custom operators for start/end workflow
-from airflow.sensors.s3_key_sensor import S3KeySensor
 from airflow.utils.dates import days_ago
 from common.notification import send_failure_notification
 from operators.dependency_operator import DependencyOperator
+from airflow.sensors.external_task import ExternalTaskSensor
 
 # Environment specific settings
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
@@ -65,8 +65,7 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of the mdm to icdb layer'.format(env=env.upper()),
-        # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
-        schedule_interval=None,
+        schedule_interval='45 0 * * *',  # setting up 12:45 AM UTC
         tags=['Guardian', 'Reconciliation']
 ) as dag:
     # Start workflow task
@@ -74,6 +73,14 @@ with DAG(
         task_id='StartWorkflow'
     )
 
+    # Wait - dependency on icdb load (09 dags)
+    wait_recon_ods_to_mdm = ExternalTaskSensor(
+        task_id="WaitReconODStoMdm",
+        external_dag_id="reconciliation_ods_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=0, minutes=15),
+        check_existence=True
+    )
     # Run glue tasks
 
     # entity: participant
@@ -243,10 +250,10 @@ with DAG(
     end_workflow = EndWorkflowOperator(
         task_id='EndWorkflow'
     )
-
+set_wait_tasks = [wait_recon_ods_to_mdm]
 # Group recon tasks
 mdmtoicdb_tasks = [glue_participant, glue_contact, glue_address, glue_product_policy,
                   glue_role_product_policy, glue_service, glue_role_service, glue_employment]
 
-start_workflow >> mdmtoicdb_tasks >> crawler_task
+set_wait_tasks  >> start_workflow >> mdmtoicdb_tasks >> crawler_task
 crawler_task >> end_workflow

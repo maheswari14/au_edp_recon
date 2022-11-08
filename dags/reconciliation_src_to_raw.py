@@ -13,10 +13,10 @@ from operators.s3move_files_to_date_partition import S3MoveFilesToDateOperator
 from operators.gluejob_operator import AwsGlueJobOperator
 from operators.start_workflow_operator import StartWorkflowOperator
 # Custom operators for start/end workflow
-from airflow.sensors.s3_key_sensor import S3KeySensor
 from airflow.utils.dates import days_ago
 from common.notification import send_failure_notification
 from operators.dependency_operator import DependencyOperator
+from airflow.sensors.external_task import ExternalTaskSensor
 
 # Environment specific settings
 audit_db_secret = os.environ["AIRFLOW__CUSTOM__AUDIT_DB_SECRET"]
@@ -30,9 +30,9 @@ glue_job_py_files = 's3://aug-edp-datapipeline-{env}/lib/core.zip'.format(env=en
 glue_job_arguments = '--use-postgres-driver true --user-jars-first true --extra-jars s3://aug-edp-datapipeline-{env}/lib/postgresql-42.2.11.jar --appname {appname} --configfile s3://aug-edp-datapipeline-{env}/config/spark/reconciliation/{layer}/{entity}/{entity}.yaml --s3_log_path s3://aug-edp-datapipeline-{env}/pipeline_logs --env {env} --override_default_failure_on_mismatch True'
 glue_job_name = '{env}-aug-edp-dataingestion-in-vpc-subA'.format(env=env)
 glue_pool_name = "glue_vpc_pool_subnetA"
-#worker_type='G.1X'
-worker_type='Standard'
-number_of_workers=4
+# worker_type='G.1X'
+worker_type = 'Standard'
+number_of_workers = 4
 execution_timeout = timedelta(minutes=180)  # 3 hours
 
 # Crawler task specific
@@ -64,16 +64,78 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of the source to raw layer'.format(env=env.upper()),
-        # schedule_interval='0 17 * * *',  # setting up 5:00 PM UTC - 3:00 AM AEDT
-        schedule_interval=None,
+        schedule_interval='0 0 * * *',  # setting up 12:00 AM UTC
+        # schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
-
     # Start workflow task
     start_workflow = StartWorkflowOperator(
         task_id='StartWorkflow'
     )
+    # Wait - dependency on icdb load (07 dags)
+    wait_ec_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitECSourceToICDBLoad",
+        external_dag_id="ec_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=8, minutes=0),
+        check_existence=True
+    )
 
+    wait_onevue_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitOnevueSourceToICDBLoad",
+        external_dag_id="onevue_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=10, minutes=0),
+        check_existence=True
+    )
+
+    wait_peoplepoint_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitPeoplePointSourceToICDBLoad",
+        external_dag_id="peoplepoint_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=9, minutes=45),
+        check_existence=True
+    )
+
+    wait_principal_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitPrincipalSourceToICDBLoad",
+        external_dag_id="principal_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=7, minutes=45),
+        check_existence=True
+    )
+
+    wait_ros_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitROSSourceToICDBLoad",
+        external_dag_id="ros_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=9, minutes=15),
+        check_existence=True
+    )
+
+    wait_sam_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitSAMSourceToICDBLoad",
+        external_dag_id="sam_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=7, minutes=30),
+        check_existence=True
+    )
+
+    wait_ultracs_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitUltracsSourceToICDBLoad",
+        external_dag_id="ultracs_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=9, minutes=30),
+        check_existence=True
+    )
+
+    wait_whics_source_icdb_load = ExternalTaskSensor(
+        task_id="WaitWhicsSourceToICDBLoad",
+        external_dag_id="whics_src_to_mdm",
+        external_task_id=None,
+        execution_delta=timedelta(hours=6, minutes=15),
+        check_existence=True
+    )
     # Run glue tasks
 
     # source system: ec
@@ -89,7 +151,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ec_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ec_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='ec'
                                                      ),
         worker_type=worker_type,
@@ -108,7 +171,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_peoplepoint_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_peoplepoint_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='peoplepoint'
                                                      ),
         worker_type=worker_type,
@@ -127,7 +191,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ros_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ros_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='ros'
                                                      ),
         worker_type=worker_type,
@@ -146,7 +211,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_principal_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_principal_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='principal'
                                                      ),
         worker_type=worker_type,
@@ -165,7 +231,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_onevue_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_onevue_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='onevue'
                                                      ),
         worker_type=worker_type,
@@ -184,7 +251,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_sam_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_sam_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='sam'
                                                      ),
         worker_type=worker_type,
@@ -203,7 +271,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ultracs_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_ultracs_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='ultracs'
                                                      ),
         worker_type=worker_type,
@@ -222,7 +291,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_whics_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_whics_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='whics'
                                                      ),
         worker_type=worker_type,
@@ -241,7 +311,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_xplan_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_xplan_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='xplan'
                                                      ),
         worker_type=worker_type,
@@ -260,7 +331,8 @@ with DAG(
         capture_audit=True,
         pool=glue_pool_name,
         env=env,
-        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_procura_all_entities', layer='sourcetoraw',
+        glue_job_arguments=glue_job_arguments.format(env=env, appname='sourcetoraw_procura_all_entities',
+                                                     layer='sourcetoraw',
                                                      entity='procura'
                                                      ),
         worker_type=worker_type,
@@ -281,16 +353,23 @@ with DAG(
     end_workflow = EndWorkflowOperator(
         task_id='EndWorkflow'
     )
-
-
+set_wait_tasks = [wait_ec_source_icdb_load,
+                  wait_onevue_source_icdb_load,
+                  wait_peoplepoint_source_icdb_load,
+                  wait_principal_source_icdb_load,
+                  wait_ros_source_icdb_load,
+                  wait_sam_source_icdb_load,
+                  wait_ultracs_source_icdb_load,
+                  wait_whics_source_icdb_load
+                  ]
 # Recon workflow
-start_workflow >> glue_ec_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_peoplepoint_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_ros_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_principal_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_onevue_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_sam_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_ultracs_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_whics_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_xplan_all_entities >> crawler_task >> end_workflow
-start_workflow >> glue_procura_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_ec_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_peoplepoint_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_ros_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_principal_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_onevue_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_sam_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_ultracs_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_whics_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_xplan_all_entities >> crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_procura_all_entities >> crawler_task >> end_workflow
