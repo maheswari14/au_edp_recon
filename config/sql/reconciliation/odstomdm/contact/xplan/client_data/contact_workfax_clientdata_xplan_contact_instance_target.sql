@@ -1,0 +1,6 @@
+select count(*) as target_count 
+from  mdm.c_contact_i
+where eng_system = 'Xplan'
+and src_contact_type='WORK_FAX'
+and eng_active = 1
+and source_table='client_contact'

@@ -1,0 +1,41 @@
+[onevue]
+source_entity: ods:onevue:tblaccount
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/onevue/product_policy_onevue_tblaccount_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/onevue/product_policy_onevue_instance_target.sql
+
+[principal]
+source_entity: ods:principal:plcy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/principal/product_policy_principal_plcy_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/principal/product_policy_principal_instance_target.sql
+
+[principal_agent]
+source_entity: ods:principal_agent:plcy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/principal_agent/product_policy_principal_agent_plcy_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/principal_agent/product_policy_principal_agent_instance_target.sql
+
+[ros]
+source_entity: ods:ros:product_holding_fo
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/ros/product_policy_ros_product_holding_fo_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/ros/product_policy_ros_instance_target.sql
+
+[sam]
+source_entity: ods:sam:policy
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/sam/product_policy_sam_policy_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/sam/product_policy_sam_instance_target.sql
+
+[ultracs]
+source_entity: ods:ultracs:account
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/ultracs/product_policy_ultracs_account_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/ultracs/product_policy_ultracs_instance_target.sql
+
+[whics]
+source_entity: ods:whics:tw304
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/whics/product_policy_whics_tw304_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/whics/product_policy_whics_instance_target.sql
