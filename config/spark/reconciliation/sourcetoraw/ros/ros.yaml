@@ -21,17 +21,17 @@ dev:
   jinjamapper:
     ros_workflow_name: ros_src_to_mdm
     ros_source_object_name: AUdb_Ros.dbo
-    ros_target_object_name: s3://raw-zone-dev/raw/ros/dbo
+    ros_target_object_name: s3://raw-zone-prd/raw/ros/dbo
 tst:
   jinjamapper:
     ros_workflow_name: ros_src_to_mdm
     ros_source_object_name: AUdb_Ros.dbo
-    ros_target_object_name: s3://raw-zone-tst/raw/ros/dbo
+    ros_target_object_name: s3://raw-zone-prd/raw/ros/dbo
 stg:
   jinjamapper:
     ros_workflow_name: ros_src_to_mdm
     ros_source_object_name: AUdb_Ros.dbo
-    ros_target_object_name: s3://raw-zone-stg/raw/ros/dbo
+    ros_target_object_name: s3://raw-zone-prd/raw/ros/dbo
 prd:
   jinjamapper:
     ros_workflow_name: ros_src_to_mdm

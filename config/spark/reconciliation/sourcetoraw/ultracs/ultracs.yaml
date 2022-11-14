@@ -21,17 +21,17 @@ dev:
   jinjamapper:
     ultracs_workflow_name: ultracs_src_to_mdm
     ultracs_source_object_name: bscureporting.dbo
-    ultracs_target_object_name: s3://raw-zone-dev/raw/ultracs/dbo
+    ultracs_target_object_name: s3://raw-zone-prd/raw/ultracs/dbo
 tst:
   jinjamapper:
     ultracs_workflow_name: ultracs_src_to_mdm
     ultracs_source_object_name: bscureporting.dbo
-    ultracs_target_object_name: s3://raw-zone-tst/raw/ultracs/dbo
+    ultracs_target_object_name: s3://raw-zone-prd/raw/ultracs/dbo
 stg:
   jinjamapper:
     ultracs_workflow_name: ultracs_src_to_mdm
     ultracs_source_object_name: bscureporting.dbo
-    ultracs_target_object_name: s3://raw-zone-stg/raw/ultracs/dbo
+    ultracs_target_object_name: s3://raw-zone-prd/raw/ultracs/dbo
 prd:
   jinjamapper:
     ultracs_workflow_name: ultracs_src_to_mdm
