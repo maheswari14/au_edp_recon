@@ -21,17 +21,17 @@ dev:
   jinjamapper:
     whics_workflow_name: whics_src_to_mdm
     whics_source_object_name: auf.whics
-    whics_target_object_name: s3://raw-zone-dev/raw/whics/whics
+    whics_target_object_name: s3://raw-zone-prd/raw/whics/whics
 tst:
   jinjamapper:
     whics_workflow_name: whics_src_to_mdm
     whics_source_object_name: auf.whics
-    whics_target_object_name: s3://raw-zone-tst/raw/whics/whics
+    whics_target_object_name: s3://raw-zone-prd/raw/whics/whics
 stg:
   jinjamapper:
     whics_workflow_name: whics_src_to_mdm
     whics_source_object_name: auf.whics
-    whics_target_object_name: s3://raw-zone-stg/raw/whics/whics
+    whics_target_object_name: s3://raw-zone-prd/raw/whics/whics
 prd:
   jinjamapper:
     whics_workflow_name: whics_src_to_mdm

@@ -20,18 +20,18 @@ default:
 dev:
   jinjamapper:
     ec_workflow_name: ec_src_to_mdm
-    ec_source_object_name: s3://raw-zone-dev/landing/ec
-    ec_target_object_name: s3://raw-zone-dev/raw/ec
+    ec_source_object_name: s3://raw-zone-prd/landing/ec
+    ec_target_object_name: s3://raw-zone-prd/raw/ec
 tst:
   jinjamapper:
     ec_workflow_name: ec_src_to_mdm
-    ec_source_object_name: s3://raw-zone-tst/landing/ec
-    ec_target_object_name: s3://raw-zone-tst/raw/ec
+    ec_source_object_name: s3://raw-zone-prd/landing/ec
+    ec_target_object_name: s3://raw-zone-prd/raw/ec
 stg:
   jinjamapper:
     ec_workflow_name: ec_src_to_mdm
-    ec_source_object_name: s3://raw-zone-stg/landing/ec
-    ec_target_object_name: s3://raw-zone-stg/raw/ec
+    ec_source_object_name: s3://raw-zone-prd/landing/ec
+    ec_target_object_name: s3://raw-zone-prd/raw/ec
 prd:
   jinjamapper:
     ec_workflow_name: ec_src_to_mdm

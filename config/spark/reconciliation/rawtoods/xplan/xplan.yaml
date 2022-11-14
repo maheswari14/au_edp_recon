@@ -31,7 +31,7 @@ stg:
   jinjamapper:
     override_target_db: ods_db
     xplan_workflow_name: xplan_src_to_mdm
-    source_object_env: stg
+    source_object_env: prd
 prd:
   jinjamapper:
     override_target_db: ods_db

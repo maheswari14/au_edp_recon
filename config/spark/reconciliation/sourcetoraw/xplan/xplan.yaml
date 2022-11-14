@@ -20,18 +20,18 @@ default:
 dev:
   jinjamapper:
     xplan_workflow_name: xplan_src_to_mdm
-    xplan_source_object_name: s3://raw-zone-dev/landing/xplan
-    xplan_target_object_name: s3://raw-zone-dev/raw/xplan   
+    xplan_source_object_name: s3://raw-zone-prd/landing/xplan
+    xplan_target_object_name: s3://raw-zone-prd/raw/xplan   
 tst:
   jinjamapper:
     xplan_workflow_name: xplan_src_to_mdm
-    xplan_source_object_name: s3://raw-zone-tst/landing/xplan
-    xplan_target_object_name: s3://raw-zone-tst/raw/xplan   
+    xplan_source_object_name: s3://raw-zone-prd/landing/xplan
+    xplan_target_object_name: s3://raw-zone-prd/raw/xplan   
 stg:
   jinjamapper:
     xplan_workflow_name: xplan_src_to_mdm
-    xplan_source_object_name: s3://raw-zone-stg/landing/xplan
-    xplan_target_object_name: s3://raw-zone-stg/raw/xplan   
+    xplan_source_object_name: s3://raw-zone-prd/landing/xplan
+    xplan_target_object_name: s3://raw-zone-prd/raw/xplan   
 prd:
   jinjamapper:
     xplan_workflow_name: xplan_src_to_mdm

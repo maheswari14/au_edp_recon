@@ -20,18 +20,18 @@ default:
 dev:
   jinjamapper:
     sam_workflow_name: sam_src_to_mdm
-    sam_source_object_name: s3://raw-zone-dev/landing/sam
-    sam_target_object_name: s3://raw-zone-dev/raw/sam
+    sam_source_object_name: s3://raw-zone-prd/landing/sam
+    sam_target_object_name: s3://raw-zone-prd/raw/sam
 tst:
   jinjamapper:
     sam_workflow_name: sam_src_to_mdm
-    sam_source_object_name: s3://raw-zone-tst/landing/sam
-    sam_target_object_name: s3://raw-zone-tst/raw/sam
+    sam_source_object_name: s3://raw-zone-prd/landing/sam
+    sam_target_object_name: s3://raw-zone-prd/raw/sam
 stg:
   jinjamapper:
     sam_workflow_name: sam_src_to_mdm
-    sam_source_object_name: s3://raw-zone-stg/landing/sam
-    sam_target_object_name: s3://raw-zone-stg/raw/sam
+    sam_source_object_name: s3://raw-zone-prd/landing/sam
+    sam_target_object_name: s3://raw-zone-prd/raw/sam
 prd:
   jinjamapper:
     sam_workflow_name: sam_src_to_mdm
