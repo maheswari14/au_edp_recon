@@ -21,17 +21,17 @@ dev:
   jinjamapper:
     onevue_workflow_name: onevue_src_to_mdm
     onevue_source_object_name: OneVue.dbo
-    onevue_target_object_name: s3://raw-zone-dev/raw/onevue/dbo
+    onevue_target_object_name: s3://raw-zone-prd/raw/onevue/dbo
 tst:
   jinjamapper:
     onevue_workflow_name: onevue_src_to_mdm
     onevue_source_object_name: OneVue.dbo
-    onevue_target_object_name: s3://raw-zone-tst/raw/onevue/dbo
+    onevue_target_object_name: s3://raw-zone-prd/raw/onevue/dbo
 stg:
   jinjamapper:
     onevue_workflow_name: onevue_src_to_mdm
     onevue_source_object_name: OneVue.dbo
-    onevue_target_object_name: s3://raw-zone-stg/raw/onevue/dbo
+    onevue_target_object_name: s3://raw-zone-prd/raw/onevue/dbo
 prd:
   jinjamapper:
     onevue_workflow_name: onevue_src_to_mdm

@@ -20,18 +20,18 @@ default:
 dev:
   jinjamapper:
     principal_workflow_name: principal_src_to_mdm
-    principal_source_object_name: s3://raw-zone-dev/landing/principal
-    principal_target_object_name: s3://raw-zone-dev/raw/principal    
+    principal_source_object_name: s3://raw-zone-prd/landing/principal
+    principal_target_object_name: s3://raw-zone-prd/raw/principal    
 tst:
   jinjamapper:    
     principal_workflow_name: principal_src_to_mdm
-    principal_source_object_name: s3://raw-zone-tst/landing/principal
-    principal_target_object_name: s3://raw-zone-tst/raw/principal
+    principal_source_object_name: s3://raw-zone-prd/landing/principal
+    principal_target_object_name: s3://raw-zone-prd/raw/principal
 stg:
   jinjamapper:
     principal_workflow_name: principal_src_to_mdm
-    principal_source_object_name: s3://raw-zone-stg/landing/principal
-    principal_target_object_name: s3://raw-zone-stg/raw/principal
+    principal_source_object_name: s3://raw-zone-prd/landing/principal
+    principal_target_object_name: s3://raw-zone-prd/raw/principal
 prd:
   jinjamapper:
     principal_workflow_name: principal_src_to_mdm
