@@ -1,4 +1,4 @@
-select (f.inserted_count+f.updated_count+f.deleted_count) as source_count, 0 as exception_count ,'NA' as comments
+select (f.inserted_count+f.updated_count+f.deleted_count) as source_count, 0 as exception_count ,'Duplicated records in source' as comments
 from controldb.workflow_execution B
 join controldb.workflow_task_execution C
 on B.workflow_execution_id=C.workflow_execution_id
