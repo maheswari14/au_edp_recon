@@ -3,19 +3,19 @@ With total_count as
 from xplan.client_data a
 join xplan.client_adviser c on c.client_entity_id = a.entity_id
 join xplan.adviser_data d on d.entity_id = c.client_adviser_entity_id
-where current_adv_type = 'AUFA' and a.Is_Partner <> 'Yes')
+where current_adv_type = 'AUFA' and a.Is_Partner <> 'Yes' and a.op <> 'D')
 +
 (select count(*) 
 from xplan.client_data a
 join xplan.client_adviser c on c.client_entity_id = a.entity_id
 join xplan.adviser_data d on d.entity_id = c.client_adviser_entity_id
-where current_adv_type = 'AUFA' and a.Is_Partner <> 'Yes')
+where current_adv_type = 'AUFA' and a.Is_Partner <> 'Yes' and a.op <> 'D')
 +
 (select count(*)  
 from xplan.client_data a
 join xplan.client_adviser c on c.client_entity_id = a.entity_id
 join xplan.adviser_data d on d.entity_id = c.client_adviser_entity_id
-where current_adv_type = 'AUFA' and a.Is_Partner = 'Yes') as source_count)
+where current_adv_type = 'AUFA' and a.Is_Partner = 'Yes' and a.op <> 'D') as source_count)
 
 select *, 0 as exception_count, 'Active records only' as comments
 from  total_count

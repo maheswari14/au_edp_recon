@@ -6,3 +6,4 @@ join xplan.adviser_data d
 on d.entity_id = c.client_adviser_entity_id
 where d.current_adv_type = 'AUFA'
 and a.Is_Partner <> 'Yes'
+and a.op <> 'D'
