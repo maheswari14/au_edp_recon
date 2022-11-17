@@ -1,4 +1,4 @@
-select count(*) as source_count, 0 as exception_count, 'Active records only' as comments
+select count(*) as source_count, 0 as exception_count, 'Active records only, known issue with current_Adv_type -reference - PG15156' as comments
 from xplan.client_data a
 join xplan.client_adviser c
 on c.client_entity_id = a.entity_id
