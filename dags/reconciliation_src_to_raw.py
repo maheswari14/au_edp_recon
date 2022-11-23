@@ -77,7 +77,7 @@ with DAG(
         task_id="WaitECSourceToICDBLoad",
         external_dag_id="ec_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=8, minutes=0),
+        execution_delta=timedelta(hours=7, minutes=0),
         check_existence=True
     )
 
@@ -85,7 +85,7 @@ with DAG(
         task_id="WaitOnevueSourceToICDBLoad",
         external_dag_id="onevue_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=10, minutes=0),
+        execution_delta=timedelta(hours=9, minutes=0),
         check_existence=True
     )
 
@@ -93,7 +93,7 @@ with DAG(
         task_id="WaitPeoplePointSourceToICDBLoad",
         external_dag_id="peoplepoint_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=9, minutes=45),
+        execution_delta=timedelta(hours=8, minutes=45),
         check_existence=True
     )
 
@@ -101,7 +101,7 @@ with DAG(
         task_id="WaitPrincipalSourceToICDBLoad",
         external_dag_id="principal_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=7, minutes=45),
+        execution_delta=timedelta(hours=6, minutes=45),
         check_existence=True
     )
 
@@ -109,7 +109,7 @@ with DAG(
         task_id="WaitROSSourceToICDBLoad",
         external_dag_id="ros_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=9, minutes=15),
+        execution_delta=timedelta(hours=8, minutes=15),
         check_existence=True
     )
 
@@ -117,7 +117,7 @@ with DAG(
         task_id="WaitSAMSourceToICDBLoad",
         external_dag_id="sam_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=7, minutes=30),
+        execution_delta=timedelta(hours=6, minutes=30),
         check_existence=True
     )
 
@@ -125,7 +125,7 @@ with DAG(
         task_id="WaitUltracsSourceToICDBLoad",
         external_dag_id="ultracs_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=9, minutes=30),
+        execution_delta=timedelta(hours=8, minutes=30),
         check_existence=True
     )
 
@@ -133,7 +133,7 @@ with DAG(
         task_id="WaitWhicsSourceToICDBLoad",
         external_dag_id="whics_src_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=6, minutes=15),
+        execution_delta=timedelta(hours=5, minutes=15),
         check_existence=True
     )
     # Run glue tasks
