@@ -65,7 +65,7 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of history entities of the mdm to icdb layer'.format(env=env.upper()),
-        schedule_interval='45 0 * * *',  # setting up 12:45 AM UTC
+        schedule_interval='30 10 * * *',  # setting up 10:30 AM UTC
         # schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
@@ -78,7 +78,7 @@ with DAG(
         task_id="WaitReconODStoMdm",
         external_dag_id="reconciliation_ods_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=0, minutes=15),
+        execution_delta=timedelta(hours=10, minutes=0),
         check_existence=True
     )
 
