@@ -8,7 +8,7 @@ default:
   source_dbconnection: ataccama-{{arguments.env}}
   source_db: ataccama-db
   target_format: jdbc
-  target_dbconnection: icdb-{{arguments.env}}
+  target_dbconnection: icdb-ro-{{arguments.env}}
   target_db: icdb_{{arguments.env}}
   export_detail_reconciliation: True
   display_diff_sample: True

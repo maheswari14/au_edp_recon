@@ -1,0 +1,36 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'icdb_to_memreg'
+  entity: member_register
+  source_format: jdbc
+  source_dbconnection: icdb-ro-{{arguments.env}}
+  source_db: icdb_{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: icdb-ro-{{arguments.env}}
+  target_db: icdb_{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/icdbtomemreg/member_register/member_register_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    override_source_db: icdb_dev
+    override_target_db: icdb_dev
+tst:
+  jinjamapper:
+    override_source_db: icdb_tst
+    override_target_db: icdb_tst
+stg:
+  jinjamapper:
+    override_source_db: icdb_stg
+    override_target_db: icdb_stg
+prd:
+  jinjamapper:
+    override_source_db: icdb_prd
+    override_target_db: icdb_prd

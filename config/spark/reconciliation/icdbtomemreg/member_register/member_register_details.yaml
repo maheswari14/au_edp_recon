@@ -1,0 +1,6 @@
+[memberregsiterinstance]
+source_entity: icdb:member_repo:mdm_delta_participants
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/icdbtomemreg/member_register/member_register_source.sql
+target_entity: icdb:member_repo:member_regsiter
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/icdbtomemreg/member_register/member_register_target.sql
+
