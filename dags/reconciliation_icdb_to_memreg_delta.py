@@ -65,7 +65,7 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of the icdb to member registry layer'.format(env=env.upper()),
-        schedule_interval='00 5 * * *',  # setting up 12:45 AM UTC
+        schedule_interval='00 12 * * *',  # setting up 12:00 pm UTC
         tags=['Guardian', 'Reconciliation']
 ) as dag:
     # Start workflow task
@@ -78,21 +78,21 @@ with DAG(
         task_id="WaitReconMdmtoIcdb",
         external_dag_id="reconciliation_mdm_to_icdb",
         external_task_id=None,
-        execution_delta=timedelta(hours=4, minutes=15),
+        execution_delta=timedelta(hours=2, minutes=00),
         check_existence=True
     )
     wait_recon_mdm_to_icdb_history = ExternalTaskSensor(
         task_id="WaitReconMdmtoIcdbHistory",
         external_dag_id="reconciliation_mdm_to_icdb_history",
         external_task_id=None,
-        execution_delta=timedelta(hours=4, minutes=15),
+        execution_delta=timedelta(hours=1, minutes=30),
         check_existence=True
     )
     wait_rules_engine_mdm_delta = ExternalTaskSensor(
         task_id="WaitRulesEngineMDMDelta",
         external_dag_id="rules_engine_mdm_delta",
         external_task_id=None,
-        execution_delta=timedelta(hours=4, minutes=00),
+        execution_delta=timedelta(hours=11, minutes=00),
         check_existence=True
     )
     # Run glue tasks
