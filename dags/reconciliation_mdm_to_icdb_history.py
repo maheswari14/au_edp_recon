@@ -255,9 +255,6 @@ with DAG(
 set_wait_tasks = [wait_recon_ods_to_mdm]
 
 # Group recon tasks
-mdmtoicdb_history_tasks = [glue_participant_history, glue_contact_history, glue_address_history, glue_product_policy_history,
-                          glue_role_product_policy_history, glue_service_history, glue_role_service_history, glue_employment_history]
 
-set_wait_tasks >> start_workflow >> mdmtoicdb_history_tasks >> crawler_task
-
-crawler_task >> end_workflow
+set_wait_tasks >> start_workflow >> glue_participant_history >> glue_contact_history >> glue_address_history >> glue_product_policy_history \
+>> glue_role_product_policy_history >> glue_service_history >> glue_role_service_history >> glue_employment_history >> crawler_task >> end_workflow
