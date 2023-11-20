@@ -92,7 +92,7 @@ with DAG(
         task_id="WaitRulesEngineMDMDelta",
         external_dag_id="rules_engine_mdm_delta",
         external_task_id=None,
-        execution_delta=timedelta(hours=11, minutes=00),
+        execution_delta=timedelta(hours=10, minutes=00),
         check_existence=True
     )
     # Run glue tasks
