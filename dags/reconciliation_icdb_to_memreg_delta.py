@@ -79,21 +79,26 @@ with DAG(
         external_dag_id="reconciliation_mdm_to_icdb",
         external_task_id=None,
         execution_delta=timedelta(hours=2, minutes=00),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
     wait_recon_mdm_to_icdb_history = ExternalTaskSensor(
         task_id="WaitReconMdmtoIcdbHistory",
         external_dag_id="reconciliation_mdm_to_icdb_history",
         external_task_id=None,
         execution_delta=timedelta(hours=1, minutes=30),
-        check_existence=True
+        check_existence=True,
+        timeout=60*60,
+        poke_interval=60*20,
+        mode='reschedule'
     )
     wait_rules_engine_mdm_delta = ExternalTaskSensor(
         task_id="WaitRulesEngineMDMDelta",
         external_dag_id="rules_engine_mdm_delta",
         external_task_id=None,
         execution_delta=timedelta(hours=10, minutes=00),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
     # Run glue tasks
 
@@ -131,10 +136,9 @@ with DAG(
     end_workflow = EndWorkflowOperator(
         task_id='EndWorkflow'
     )
-set_wait_tasks = [wait_recon_mdm_to_icdb , wait_recon_mdm_to_icdb_history,
-                  wait_rules_engine_mdm_delta]
+set_wait_tasks_without_retries = [wait_recon_mdm_to_icdb, wait_rules_engine_mdm_delta]
 # Group recon tasks
 icdbtomemreg_tasks = [glue_member_register]
 
-set_wait_tasks  >> start_workflow >> icdbtomemreg_tasks >> crawler_task
+set_wait_tasks_without_retries >> wait_recon_mdm_to_icdb_history >> start_workflow >> icdbtomemreg_tasks >> crawler_task
 crawler_task >> end_workflow
