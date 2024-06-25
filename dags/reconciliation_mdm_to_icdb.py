@@ -79,7 +79,8 @@ with DAG(
         external_dag_id="reconciliation_ods_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=9, minutes=30),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
     # Run glue tasks
 

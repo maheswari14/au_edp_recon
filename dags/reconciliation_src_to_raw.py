@@ -78,7 +78,8 @@ with DAG(
         external_dag_id="ec_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=7, minutes=0),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_onevue_source_icdb_load = ExternalTaskSensor(
@@ -86,7 +87,8 @@ with DAG(
         external_dag_id="onevue_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=9, minutes=0),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_peoplepoint_source_icdb_load = ExternalTaskSensor(
@@ -94,7 +96,8 @@ with DAG(
         external_dag_id="peoplepoint_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=8, minutes=45),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_principal_source_icdb_load = ExternalTaskSensor(
@@ -102,7 +105,8 @@ with DAG(
         external_dag_id="principal_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=6, minutes=45),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_ros_source_icdb_load = ExternalTaskSensor(
@@ -110,7 +114,8 @@ with DAG(
         external_dag_id="ros_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=8, minutes=15),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_sam_source_icdb_load = ExternalTaskSensor(
@@ -118,7 +123,8 @@ with DAG(
         external_dag_id="sam_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=6, minutes=30),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_ultracs_source_icdb_load = ExternalTaskSensor(
@@ -126,7 +132,8 @@ with DAG(
         external_dag_id="ultracs_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=8, minutes=30),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
 
     wait_whics_source_icdb_load = ExternalTaskSensor(
@@ -134,7 +141,8 @@ with DAG(
         external_dag_id="whics_src_to_mdm",
         external_task_id=None,
         execution_delta=timedelta(hours=5, minutes=15),
-        check_existence=True
+        check_existence=True,
+        timeout=0
     )
     # Run glue tasks
 
