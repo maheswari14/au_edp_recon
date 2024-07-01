@@ -7,5 +7,5 @@ from referencedata.all_customer_blacklist)
 
 select count(*) as target_count
 from mdm.c_product_policy_i
-where eng_system = 'WHICS' 
+where eng_source_system = 'WHICS'
 and src_pp_number not in (select hpolicy from  blaclistcust)

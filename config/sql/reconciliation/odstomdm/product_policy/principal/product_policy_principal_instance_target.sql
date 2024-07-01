@@ -1,3 +1,3 @@
 select count(*) as target_count
 from mdm.c_product_policy_i
-where eng_system = 'Principal'
+where eng_source_system = 'Principal'
