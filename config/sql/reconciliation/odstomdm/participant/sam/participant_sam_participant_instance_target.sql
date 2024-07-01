@@ -1,3 +1,3 @@
 select  count(*) as target_count
 from mdm.c_participant_i
-where eng_system = 'SAM'
+where eng_source_system = 'SAM'
