@@ -69,7 +69,7 @@ with DAG(
         dag_id=dag_name,
         default_args=default_args,
         description='{env} - Pipeline for the reconciliation of the raw to ODS layer'.format(env=env.upper()),
-        schedule_interval='15 0 * * *',  # setting up 12:15 AM UTC
+        schedule_interval='30 0 * * *',  # setting up 12:30 AM UTC
         # schedule_interval=None,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
