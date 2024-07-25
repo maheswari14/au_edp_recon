@@ -80,7 +80,7 @@ with DAG(
         task_id="WaitReconRawtoODS",
         external_dag_id="reconciliation_raw_to_ods",
         external_task_id=None,
-        execution_delta=timedelta(hours=0, minutes=15),
+        execution_delta=timedelta(hours=00, minutes=30),
         check_existence=True,
         timeout=60*15,
         poke_interval=60*5,

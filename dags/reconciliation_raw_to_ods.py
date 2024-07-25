@@ -83,7 +83,7 @@ with DAG(
         task_id="WaitReconSrctoRaw",
         external_dag_id="reconciliation_source_to_raw",
         external_task_id=None,
-        execution_delta=timedelta(hours=0, minutes=15),
+        execution_delta=timedelta(hours=0, minutes=30),
         check_existence=True,
         timeout=60*15,
         poke_interval=60*5,

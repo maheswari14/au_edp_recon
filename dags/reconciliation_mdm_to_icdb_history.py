@@ -78,7 +78,7 @@ with DAG(
         task_id="WaitReconODStoMdm",
         external_dag_id="reconciliation_ods_to_mdm",
         external_task_id=None,
-        execution_delta=timedelta(hours=10, minutes=0),
+        execution_delta=timedelta(hours=9, minutes=30),
         check_existence=True,
         timeout=0
     )
