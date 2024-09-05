@@ -246,26 +246,6 @@ with DAG(
        number_of_workers=number_of_workers
     )
 
-    #source_system: xplan
-    glue_xplan_all_entities = AwsGlueJobOperator(
-       task_id='glue_xplan_all_entities',
-       job_name=glue_job_name,
-       glue_script_location=glue_script_location,
-       glue_job_py_files=glue_job_py_files,
-       source_system='s3',
-       target_system='s3',
-       partition_by_execution_date=True,
-       execution_timeout=execution_timeout,
-       capture_audit=True,
-       pool=glue_pool_name,
-       env=env,
-       glue_job_arguments=glue_job_arguments.format(env=env, appname='rawtoods_xplan_all_entities', layer='rawtoods',
-                                                    entity='xplan'
-                                                    ),
-       worker_type=worker_type,
-       number_of_workers=number_of_workers
-    )
-
     #source_system: procura
     glue_procura_all_entities = AwsGlueJobOperator(
        task_id='glue_procura_all_entities',
@@ -305,7 +285,6 @@ set_wait_tasks = [wait_recon_src_to_raw]
 # Recon workflow
 wait_recon_src_to_raw >> start_workflow >> glue_ultracs_all_entities >> crawler_task >> end_workflow
 wait_recon_src_to_raw >> start_workflow >> glue_whics_all_entities >> crawler_task >> end_workflow
-wait_recon_src_to_raw >> start_workflow >> glue_xplan_all_entities >> crawler_task >> end_workflow
 wait_recon_src_to_raw >> start_workflow >> glue_sam_all_entities >> crawler_task >> end_workflow
 wait_recon_src_to_raw >> start_workflow >> glue_onevue_all_entities >> crawler_task >> end_workflow
 wait_recon_src_to_raw >> start_workflow >> glue_procura_all_entities >> crawler_task >> end_workflow
