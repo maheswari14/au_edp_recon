@@ -57,15 +57,3 @@ source_entity: ods:whics:tw202
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/whics/participant_whics_tw202_source.sql
 target_entity: mdm:instance:c_participant_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/whics/participant_whics_participant_instance_target.sql
-
-[xplan-adviser_data]
-source_entity: ods:xplan:adviser_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_adviser_data_source.sql
-target_entity: mdm:instance:c_participant_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_participant_instance_adviser_data_target.sql
-
-[xplan-client_data]
-source_entity: ods:xplan:client_data
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_client_data_source.sql
-target_entity: mdm:instance:c_participant_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/participant/xplan/participant_xplan_participant_instance_client_data_target.sql

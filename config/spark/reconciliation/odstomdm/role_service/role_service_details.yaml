@@ -9,9 +9,3 @@ source_entity: ods:procura:cltdept_orders
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_service/procura/role_service_procura_cltdept_orders_source.sql
 target_entity: mdm:instance:c_role_service_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_service/procura/role_service_procura_instance_target.sql
-
-[xplan]
-source_entity: ods:xplan:client_adviser
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_service/xplan/role_service_xplan_client_adviser_source.sql
-target_entity: mdm:instance:c_role_service_i
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_service/xplan/role_service_xplan_instance_target.sql

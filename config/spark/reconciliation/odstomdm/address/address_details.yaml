@@ -117,27 +117,3 @@ source_entity: ods:whics:tw207
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/whics/address_residential_whics_tw207_source.sql
 target_entity: mdm:instance:c_address_i:residential
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/whics/address_residential_whics_address_instance_target.sql
-
-[xplan-adviser_address-mail]
-source_entity: ods:xplan:adviser_address
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_mail_xplan_adviser_address_source.sql
-target_entity: mdm:instance:c_address_i:mailing
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_mail_xplan_adviser_address_instance_target.sql
-
-[xplan-client_address-mail]
-source_entity: ods:xplan:client_address
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_mail_xplan_client_address_source.sql
-target_entity: mdm:instance:c_address_i:mailing
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_mail_xplan_client_address_instance_target.sql
-
-[xplan-adviser_address-residential]
-source_entity: ods:xplan:adviser_address
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_residential_xplan_adviser_address_source.sql
-target_entity: mdm:instance:c_address_i:residential
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_residential_xplan_adviser_address_instance_target.sql
-
-[xplan-client_address-residential]
-source_entity: ods:xplan:client_address
-source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_residential_xplan_client_address_source.sql
-target_entity: mdm:instance:c_address_i:residential
-target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/xplan/address_residential_xplan_client_address_instance_target.sql
