@@ -54,7 +54,7 @@ default_args = {
     'email_on_failure': False,
     'email_on_retry': False,
     'audit_db_secret': audit_db_secret,
-    'log_level': 'INFO',
+    'log_level': 'ERROR',
     'log_s3_bucket': 'aug-edp-datapipeline-{env}'.format(env=env),
     'env': env,
     'on_failure_callback': send_failure_notification
