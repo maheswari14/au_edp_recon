@@ -56,8 +56,7 @@ default_args = {
     'audit_db_secret': audit_db_secret,
     'log_level': 'ERROR',
     'log_s3_bucket': 'aug-edp-datapipeline-{env}'.format(env=env),
-    'env': env,
-    'on_failure_callback': send_failure_notification
+    'env': env
 }
 
 with DAG(
@@ -66,6 +65,7 @@ with DAG(
         description='{env} - Pipeline for the reconciliation of the source to raw layer'.format(env=env.upper()),
         schedule_interval='0 0 * * *',  # setting up 12:00 AM UTC
         # schedule_interval=None,
+        on_failure_callback=send_failure_notification,
         tags=['Guardian', 'Reconciliation']
 ) as dag:
     # Start workflow task
