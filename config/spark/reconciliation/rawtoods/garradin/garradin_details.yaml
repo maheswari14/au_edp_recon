@@ -1,0 +1,39 @@
+# ==========================================================================================================================
+# SQL location for reconciling Garradin source system tables between the RAW and ODS layer
+# ==========================================================================================================================
+[garradin-clients]
+source_entity: raw-zone:raw:garradin:clients
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_clients_source.sql
+target_entity: ods:garradin:clients
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_clients_target.sql
+#
+[garradin-namadr]
+source_entity: raw-zone:raw:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_namadr_source.sql
+target_entity: ods:garradin:namadr
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_namadr_target.sql
+#
+[garradin-namadrmail]
+source_entity: raw-zone:raw:garradin:namadrmail
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_namadrmail_source.sql
+target_entity: ods:garradin:namadrmail
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_namadrmail_target.sql
+#
+[garradin-owners]
+source_entity: raw-zone:raw:garradin:owners
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_owners_source.sql
+target_entity: ods:garradin:owners
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_owners_target.sql
+#
+[garradin-pfolios]
+source_entity: raw-zone:raw:garradin:pfolios
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_pfolios_source.sql
+target_entity: ods:garradin:pfolios
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_pfolios_target.sql
+#
+[garradin-product]
+source_entity: raw-zone:raw:garradin:product
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_product_source.sql
+target_entity: ods:garradin:product
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/rawtoods/garradin/garradin_product_target.sql
+

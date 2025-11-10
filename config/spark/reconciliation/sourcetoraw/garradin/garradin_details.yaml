@@ -1,0 +1,137 @@
+# ==========================================================================================================================
+# SQL location for reconciling Garradin source system tables between the SOURCE and RAW layer
+# ==========================================================================================================================
+[garradin-advisor]
+source_entity: sqlserver:garradin:advisor
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_advisor_source.sql
+target_entity: raw-zone:raw:garradin:advisor
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_advisor_target.sql
+#
+[garradin-advisorhistory]
+source_entity: sqlserver:garradin:advisorhistory
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_advisorhistory_source.sql
+target_entity: raw-zone:raw:garradin:advisorhistory
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_advisorhistory_target.sql
+#
+[garradin-agent]
+source_entity: sqlserver:garradin:agent
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_agent_source.sql
+target_entity: raw-zone:raw:garradin:agent
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_agent_target.sql
+#
+[garradin-assetmaster]
+source_entity: sqlserver:garradin:assetmaster
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_assetmaster_source.sql
+target_entity: raw-zone:raw:garradin:assetmaster
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_assetmaster_target.sql
+#
+[garradin-bank]
+source_entity: sqlserver:garradin:bank
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_bank_source.sql
+target_entity: raw-zone:raw:garradin:bank
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_bank_target.sql
+
+[garradin-bankaccounts]
+source_entity: sqlserver:garradin:bankaccounts
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_bankaccounts_source.sql
+target_entity: raw-zone:raw:garradin:bankaccounts
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_bankaccounts_target.sql
+
+[garradin-bsb]
+source_entity: sqlserver:garradin:bsb
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_bsb_source.sql
+target_entity: raw-zone:raw:garradin:bsb
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_bsb_target.sql
+
+[garradin-clients]
+source_entity: sqlserver:garradin:clients
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_clients_source.sql
+target_entity: raw-zone:raw:garradin:clients
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_clients_target.sql
+
+[garradin-clntkychistory]
+source_entity: sqlserver:garradin:clntkychistory
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_clntkychistory_source.sql
+target_entity: raw-zone:raw:garradin:clntkychistory
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_clntkychistory_target.sql
+
+[garradin-descriptor]
+source_entity: sqlserver:garradin:descriptor
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_descriptor_source.sql
+target_entity: raw-zone:raw:garradin:descriptor
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_descriptor_target.sql
+
+[garradin-funds]
+source_entity: sqlserver:garradin:funds
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_funds_source.sql
+target_entity: raw-zone:raw:garradin:funds
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_funds_target.sql
+
+[garradin-namadr]
+source_entity: sqlserver:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_namadr_source.sql
+target_entity: raw-zone:raw:garradin:namadr
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_namadr_target.sql
+
+[garradin-namadrmail]
+source_entity: sqlserver:garradin:namadrmail
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_namadrmail_source.sql
+target_entity: raw-zone:raw:garradin:namadrmail
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_namadrmail_target.sql
+
+[garradin-namadrtax]
+source_entity: sqlserver:garradin:namadrtax
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_namadrtax_source.sql
+target_entity: raw-zone:raw:garradin:namadrtax
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_namadrtax_target.sql
+
+[garradin-owners]
+source_entity: sqlserver:garradin:owners
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_owners_source.sql
+target_entity: raw-zone:raw:garradin:owners
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_owners_target.sql
+
+[garradin-pfolaspayrec]
+source_entity: sqlserver:garradin:pfolaspayrec
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolaspayrec_source.sql
+target_entity: raw-zone:raw:garradin:pfolaspayrec
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolaspayrec_target.sql
+
+[garradin-pfolaspaysch]
+source_entity: sqlserver:garradin:pfolaspaysch
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolaspaysch_source.sql
+target_entity: raw-zone:raw:garradin:pfolaspaysch
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolaspaysch_target.sql
+
+[garradin-pfolios]
+source_entity: sqlserver:garradin:pfolios
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolios_source.sql
+target_entity: raw-zone:raw:garradin:pfolios
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolios_target.sql
+
+[garradin-pfolios_as]
+source_entity: sqlserver:garradin:pfolios_as
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolios_as_source.sql
+target_entity: raw-zone:raw:garradin:pfolios_as
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_pfolios_as_target.sql
+
+[garradin-product]
+source_entity: sqlserver:garradin:product
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_product_source.sql
+target_entity: raw-zone:raw:garradin:product
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_product_target.sql
+
+[garradin-tranhist]
+source_entity: sqlserver:garradin:tranhist
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_tranhist_source.sql
+target_entity: raw-zone:raw:garradin:tranhist
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_tranhist_target.sql
+
+
+[garradin-u_pricing]
+source_entity: sqlserver:garradin:u_pricing
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_u_pricing_source.sql
+target_entity: raw-zone:raw:garradin:u_pricing
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/sourcetoraw/garradin/garradin_u_pricing_target.sql
+
+

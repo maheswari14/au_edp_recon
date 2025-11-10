@@ -33,3 +33,9 @@ source_entity: ods:ultracs:accountrel
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/ultracs/role_product_policy_ultracs_accountrel_source.sql
 target_entity: mdm:instance:c_role_product_policy_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/ultracs/role_product_policy_ultracs_instance_target.sql
+
+[garradin]
+source_entity: ods:onevue:owners
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/garradin/role_product_policy_garradin_owners_source.sql
+target_entity: mdm:instance:c_role_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/role_product_policy/garradin/role_product_policy_garradin_instance_target.sql

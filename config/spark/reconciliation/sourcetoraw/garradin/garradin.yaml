@@ -1,0 +1,39 @@
+default:
+  transform_name: reconcile
+  class_name: Reconcile
+  module_name: core.spark.reconciliation.reconcile
+  layer: 'source_to_raw'
+  entity: garradin
+  source_format: jdbc
+  source_dbconnection: ctrldb-{{arguments.env}}
+  target_format: jdbc
+  target_dbconnection: ctrldb-{{arguments.env}}
+  export_detail_reconciliation: True
+  display_diff_sample: True
+  reconciliation_type: 'source_key_count'
+  source_partitioned_read: True
+  target_partitioned_read: True
+  override_default_failure_on_mismatch: True
+  entity_layer_input_file: s3://aug-edp-datapipeline-{{arguments.env}}/config/spark/reconciliation/sourcetoraw/garradin/garradin_details.yaml
+  results_location: s3://raw-zone-{{arguments.env}}/reconciliation/
+
+dev:
+  jinjamapper:
+    garradin_workflow_name: garradin_src_to_mdm_delta
+    garradin_source_object_name: V121_PRD.dbo
+    garradin_target_object_name: s3://raw-zone-prd/raw/garradin/dbo
+tst:
+  jinjamapper:
+    garradin_workflow_name: garradin_src_to_mdm_delta
+    garradin_source_object_name: V121_PRD.dbo
+    garradin_target_object_name: s3://raw-zone-prd/raw/garradin/dbo
+stg:
+  jinjamapper:
+    garradin_workflow_name: garradin_src_to_mdm_delta
+    garradin_source_object_name: V121_PRD.dbo
+    garradin_target_object_name: s3://raw-zone-prd/raw/garradin/dbo
+prd:
+  jinjamapper:
+    garradin_workflow_name: garradin_src_to_mdm_delta
+    garradin_source_object_name: V121_PRD.dbo
+    garradin_target_object_name: s3://raw-zone-prd/raw/garradin/dbo

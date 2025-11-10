@@ -39,3 +39,9 @@ source_entity: ods:whics:tw304
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/whics/product_policy_whics_tw304_source.sql
 target_entity: mdm:instance:c_product_policy_i
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/whics/product_policy_whics_instance_target.sql
+
+[garradin]
+source_entity: ods:onevue:pfolios
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/garradin/product_policy_garradin_pfolios_source.sql
+target_entity: mdm:instance:c_product_policy_i
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/product_policy/garradin/product_policy_garradin_instance_target.sql

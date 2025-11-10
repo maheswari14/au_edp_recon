@@ -117,3 +117,16 @@ source_entity: ods:whics:tw207
 source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/whics/address_residential_whics_tw207_source.sql
 target_entity: mdm:instance:c_address_i:residential
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/whics/address_residential_whics_address_instance_target.sql
+
+[garradin-mail]
+source_entity: ods:garradin:namadrmail
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/garradin/address_mail_garradin_namadrmail_source.sql
+target_entity: mdm:instance:c_address_i:mailing
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/garradin/address_mail_garradin_address_instance_target.sql
+
+[garradin-residential]
+source_entity: ods:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/garradin/address_residential_garradin_namadr_source.sql
+target_entity: mdm:instance:c_address_i:residential
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/address/garradin/address_residential_garradin_address_instance_target.sql
+

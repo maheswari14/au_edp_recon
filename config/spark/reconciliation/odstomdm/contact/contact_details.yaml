@@ -227,5 +227,33 @@ source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql
 target_entity: mdm:instance:c_contact_i:workphone
 target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/ultracs/contact_workphone_ultracs_contact_instance_target.sql
 
+[garradin_email]
+source_entity: ods:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_email_garradin_source.sql
+target_entity: mdm:instance:c_contact_i:email
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_email_garradin_contact_instance_target.sql
 
+[garradin_fax]
+source_entity: ods:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_fax_garradin_source.sql
+target_entity: mdm:instance:c_contact_i:fax
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_fax_garradin_contact_instance_target.sql
+
+[garradin_homephone]
+source_entity: ods:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_homephone_garradin_source.sql
+target_entity: mdm:instance:c_contact_i:homephone
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_homephone_garradin_contact_instance_target.sql
+
+[garradin_mobilephone]
+source_entity: ods:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_mobilephone_garradin_source.sql
+target_entity: mdm:instance:c_contact_i:mobilephone
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_mobilephone_garradin_contact_instance_target.sql
+
+[garradin_workphone]
+source_entity: ods:garradin:namadr
+source_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_workphone_garradin_source.sql
+target_entity: mdm:instance:c_contact_i:workphone
+target_sql_file_location: s3://aug-edp-datapipeline-{{arguments.env}}/config/sql/reconciliation/odstomdm/contact/garradin/contact_workphone_garradin_contact_instance_target.sql
 
